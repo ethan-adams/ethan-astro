@@ -38,7 +38,9 @@ fields (not Gum 31). The LMC Bar was observed on up to 16 different days.
 | Fake-object planting, in local noise units | `romanscan/inject.py` | done |
 | Hit-rate gate, tune and test split | `romanscan/gate.py` | done |
 | Single-colour source detector on press images | `romanscan/detect/mono.py` | **failed its gate**, see below |
-| Catalogue-based search on calibrated data | next | in progress |
+| Fetch Roman level 3 catalogues from MAST | `romanscan/mast.py` | done (Abell 3128: 424 catalogues) |
+| Merge into one multi-filter source list | `romanscan/catalog.py` | done (Abell 3128: 420,813 sources) |
+| Single-filter source search (movers, flares, artifacts) | next | artifact rules in progress |
 
 ## Results so far
 
@@ -58,6 +60,19 @@ it finds about 40 to 95% of planted dots in the darker fields and almost none in
 LMC and Galactic Center, while raising up to a thousand real-sky flags per tile there. The
 press images are 8-bit, stretched, and blended through a brightness layer, so colour ratios
 measured from them are not stable enough. Colour work moves to the calibrated catalogues.
+
+**Catalogue merge, Abell 3128:** filters line up to a few milliarcseconds (worst sky cell
+49 mas), so sources can be linked across filters at 0.15 arcsec. All five filters were taken
+within about 7 hours, so a moving asteroid would leave one dot per filter along a straight line
+with spacing set by the time between filters. That is the mover test.
+
+**What single-filter sources turn out to be so far:** 190,000 sources show in only one
+filter. Almost all are faint sources seen only in the deepest filter, or places another
+filter never covered (chip gaps; the sky-cell outline is not the real coverage, so coverage
+is now measured from where each filter actually detected things). Of the bright, isolated,
+compact ones that remain, the calibrated pixels show cosmic-ray or hot-pixel hits that
+survived because only a few exposures covered that spot. Rules being added: sharper than
+the telescope's own blur means artifact, and low exposure weight means untrusted.
 
 ## Run it
 

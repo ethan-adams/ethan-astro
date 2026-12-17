@@ -67,3 +67,22 @@ def pix_to_sky(rel, col, row):
 
 def read_window(rel, y0, x0, h, w):
     return np.asarray(open_image(rel)[y0:y0 + h, x0:x0 + w])
+
+
+def sky_to_pix(rel, ra, dec):
+    """(RA, Dec) degrees to image (col, row) with row 0 at the top."""
+    H = open_image(rel).shape[0]
+    x, y = wcs(rel).all_world2pix(np.atleast_1d(ra), np.atleast_1d(dec), 1)
+    return x - 1, H - y
+
+
+def cutout(rel, ra, dec, half=48):
+    """Press-image cutout centred on a sky position (zero-padded at the image edge)."""
+    H, W = open_image(rel).shape[:2]
+    x, y = sky_to_pix(rel, ra, dec)
+    x, y = int(round(float(x[0]))), int(round(float(y[0])))
+    out = np.zeros((2 * half, 2 * half, 3), np.uint8)
+    y0, y1, x0, x1 = max(0, y - half), min(H, y + half), max(0, x - half), min(W, x + half)
+    if y1 > y0 and x1 > x0:
+        out[y0 - (y - half):y1 - (y - half), x0 - (x - half):x1 - (x - half)] = read_window(rel, y0, x0, y1 - y0, x1 - x0)
+    return out
