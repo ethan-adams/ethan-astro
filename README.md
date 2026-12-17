@@ -1,0 +1,69 @@
+# roman-scan
+
+An exhaustive search of the NASA Nancy Grace Roman Space Telescope first-light images
+(released December 2026) for things nobody has catalogued yet.
+
+The idea: Roman's first images hold about 8.4 billion pixels. No team has time to look at
+all of it closely. We can, if the looking is done by code that is deterministic, measured,
+and honest about what it misses.
+
+## Rules we hold ourselves to
+
+1. **Every detector gets a hit rate before it is trusted.** We plant fake objects (lensed
+   arcs, faint galaxies, single-colour dots) into real images at known strengths and count
+   how many come back. Tiles are split into a tuning half and a test half, so thresholds are
+   never graded on the tiles that chose them.
+2. **Same input, same output.** No step depends on chance. Random choices use fixed seeds.
+3. **Use each dataset for what it is good at.** The press images are for shapes. Roman's
+   calibrated catalogues (public on MAST) are for colour and brightness. Older surveys
+   (Hubble, JWST, Chandra, Gaia, OGLE) are for motion, change, and checking what is known.
+4. **A flag is not a discovery.** Anything found is checked against existing catalogues and
+   a second dataset before it is called new.
+
+## Data
+
+Not in this repo (about 19 GB). Six press-release colour images from MAST
+(`STSCI_PR_2026-207` to `212`): Fornax A, Orion Nebula, Galactic Center, LMC Bar, Gum 31,
+Abell 3128. Each carries its sky coordinates in AVM metadata; we checked them against Gaia
+stars to 0.2 to 0.4 arcsec. Put them in `data/STSCI_PR_2026-NNN/`.
+
+Roman's calibrated mosaics and source catalogues are public on MAST for five of the six
+fields (not Gum 31). The LMC Bar was observed on up to 16 different days.
+
+## What exists so far
+
+| Piece | File | Status |
+|---|---|---|
+| Tiler: 9,842 tiles of 1024 px with sky positions | `scripts/roman_tiles.py` | done |
+| Fake-object planting, in local noise units | `romanscan/inject.py` | done |
+| Hit-rate gate, tune and test split | `romanscan/gate.py` | done |
+| Single-colour source detector on press images | `romanscan/detect/mono.py` | **failed its gate**, see below |
+| Catalogue-based search on calibrated data | next | in progress |
+
+## Results so far
+
+**Claude looking at tiles by eye** (blind, 60 tiles, 30 planted fakes):
+
+| Fake brightness | Opus | Sonnet | Haiku |
+|---|---|---|---|
+| Bright | 8/8 | 6/8 | 6/8 |
+| Medium | 5/10 | 5/10 | 3/10 |
+| Faint | 3/12 | 1/12 | 1/12 |
+
+Good at obvious things, misses most faint ones, and not repeatable run to run. That is why
+the search is moving to code.
+
+**Single-colour detector on the press images:** at a strength of 12 times the local noise
+it finds about 40 to 95% of planted dots in the darker fields and almost none in the crowded
+LMC and Galactic Center, while raising up to a thousand real-sky flags per tile there. The
+press images are 8-bit, stretched, and blended through a brightness layer, so colour ratios
+measured from them are not stable enough. Colour work moves to the calibrated catalogues.
+
+## Run it
+
+```
+uv sync
+uv run pytest
+uv run python -I scripts/roman_tiles.py          # cut tiles
+uv run python -m romanscan.gate mono_dot          # hit rate for a detector
+```

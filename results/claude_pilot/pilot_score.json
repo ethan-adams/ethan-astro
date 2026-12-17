@@ -1,0 +1,135 @@
+{
+ "models": {
+  "haiku": {
+   "tiles_scanned": 60,
+   "recall": [
+    10,
+    30
+   ],
+   "recall_by_kind": {
+    "jet_outflow": [
+     2,
+     7
+    ],
+    "lens_arc": [
+     3,
+     8
+    ],
+    "lsb_galaxy": [
+     2,
+     8
+    ],
+    "moving_object": [
+     3,
+     7
+    ]
+   },
+   "recall_by_level": {
+    "faint": [
+     1,
+     12
+    ],
+    "medium": [
+     3,
+     10
+    ],
+    "bright": [
+     6,
+     8
+    ]
+   },
+   "class_right_when_found": 7,
+   "flags_per_clean_tile": 0.57,
+   "other_flags_per_planted_tile": 0.47
+  },
+  "opus": {
+   "tiles_scanned": 60,
+   "recall": [
+    16,
+    30
+   ],
+   "recall_by_kind": {
+    "jet_outflow": [
+     2,
+     7
+    ],
+    "lens_arc": [
+     5,
+     8
+    ],
+    "lsb_galaxy": [
+     5,
+     8
+    ],
+    "moving_object": [
+     4,
+     7
+    ]
+   },
+   "recall_by_level": {
+    "faint": [
+     3,
+     12
+    ],
+    "medium": [
+     5,
+     10
+    ],
+    "bright": [
+     8,
+     8
+    ]
+   },
+   "class_right_when_found": 12,
+   "flags_per_clean_tile": 3.57,
+   "other_flags_per_planted_tile": 3.03
+  },
+  "sonnet": {
+   "tiles_scanned": 60,
+   "recall": [
+    12,
+    30
+   ],
+   "recall_by_kind": {
+    "jet_outflow": [
+     2,
+     7
+    ],
+    "lens_arc": [
+     4,
+     8
+    ],
+    "lsb_galaxy": [
+     3,
+     8
+    ],
+    "moving_object": [
+     3,
+     7
+    ]
+   },
+   "recall_by_level": {
+    "faint": [
+     1,
+     12
+    ],
+    "medium": [
+     5,
+     10
+    ],
+    "bright": [
+     6,
+     8
+    ]
+   },
+   "class_right_when_found": 11,
+   "flags_per_clean_tile": 0.6,
+   "other_flags_per_planted_tile": 0.4
+  }
+ },
+ "agreement": {
+  "haiku flags also flagged by opus": "35/41",
+  "haiku flags also flagged by sonnet": "25/41",
+  "opus flags also flagged by sonnet": "42/217"
+ }
+}

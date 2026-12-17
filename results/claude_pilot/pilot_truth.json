@@ -1,0 +1,542 @@
+[
+ {
+  "pilot_id": "p58da8683",
+  "tile": "211_r004_c036",
+  "field": "211",
+  "planted": {
+   "kind": "lens_arc",
+   "level": "faint",
+   "x": 223.70848080642756,
+   "y": 454.2318100577698,
+   "r": 103.78607800606483
+  }
+ },
+ {
+  "pilot_id": "pdc57fce8",
+  "tile": "208_r004_c053",
+  "field": "208",
+  "planted": null
+ },
+ {
+  "pilot_id": "pc371e51f",
+  "tile": "210_r016_c055",
+  "field": "210",
+  "planted": {
+   "kind": "lsb_galaxy",
+   "level": "faint",
+   "x": 181.7715178994817,
+   "y": 339.46738515933833,
+   "r": 60
+  }
+ },
+ {
+  "pilot_id": "p8fe5a2e4",
+  "tile": "207_r006_c031",
+  "field": "207",
+  "planted": null
+ },
+ {
+  "pilot_id": "p821f93f2",
+  "tile": "208_r039_c018",
+  "field": "208",
+  "planted": {
+   "kind": "moving_object",
+   "level": "faint",
+   "x": 721.8039668208919,
+   "y": 494.63313610023937,
+   "r": 19.697362653215553
+  }
+ },
+ {
+  "pilot_id": "pf3d3872a",
+  "tile": "212_r019_c006",
+  "field": "212",
+  "planted": null
+ },
+ {
+  "pilot_id": "p099267cd",
+  "tile": "211_r023_c020",
+  "field": "211",
+  "planted": {
+   "kind": "jet_outflow",
+   "level": "faint",
+   "x": 694.7627873253884,
+   "y": 678.9975112329764,
+   "r": 68.96988975434314
+  }
+ },
+ {
+  "pilot_id": "p4a001544",
+  "tile": "207_r002_c023",
+  "field": "207",
+  "planted": null
+ },
+ {
+  "pilot_id": "p983888ba",
+  "tile": "211_r003_c032",
+  "field": "211",
+  "planted": {
+   "kind": "lens_arc",
+   "level": "medium",
+   "x": 390.71537816114954,
+   "y": 835.2586651440007,
+   "r": 63.2759083411803
+  }
+ },
+ {
+  "pilot_id": "p8ff0b768",
+  "tile": "209_r005_c037",
+  "field": "209",
+  "planted": null
+ },
+ {
+  "pilot_id": "pa9e8973f",
+  "tile": "207_r001_c025",
+  "field": "207",
+  "planted": {
+   "kind": "lsb_galaxy",
+   "level": "medium",
+   "x": 551.8273266772248,
+   "y": 461.27480844228523,
+   "r": 60
+  }
+ },
+ {
+  "pilot_id": "p2cf46386",
+  "tile": "211_r027_c036",
+  "field": "211",
+  "planted": null
+ },
+ {
+  "pilot_id": "p6369e561",
+  "tile": "210_r012_c043",
+  "field": "210",
+  "planted": {
+   "kind": "moving_object",
+   "level": "medium",
+   "x": 252.02715416522588,
+   "y": 399.4089914425087,
+   "r": 13.742483509323643
+  }
+ },
+ {
+  "pilot_id": "p74072248",
+  "tile": "207_r011_c011",
+  "field": "207",
+  "planted": null
+ },
+ {
+  "pilot_id": "pc651ff52",
+  "tile": "210_r006_c050",
+  "field": "210",
+  "planted": {
+   "kind": "jet_outflow",
+   "level": "medium",
+   "x": 632.327612325165,
+   "y": 336.4373964213442,
+   "r": 62.62045712352995
+  }
+ },
+ {
+  "pilot_id": "pd37878a4",
+  "tile": "207_r018_c026",
+  "field": "207",
+  "planted": null
+ },
+ {
+  "pilot_id": "p3b04dc40",
+  "tile": "208_r039_c007",
+  "field": "208",
+  "planted": {
+   "kind": "lens_arc",
+   "level": "bright",
+   "x": 384.1112400547115,
+   "y": 405.0726194374238,
+   "r": 75.56577475265686
+  }
+ },
+ {
+  "pilot_id": "p067c3e94",
+  "tile": "207_r010_c009",
+  "field": "207",
+  "planted": null
+ },
+ {
+  "pilot_id": "pa278ae4a",
+  "tile": "209_r012_c020",
+  "field": "209",
+  "planted": {
+   "kind": "lsb_galaxy",
+   "level": "bright",
+   "x": 159.51992863503187,
+   "y": 486.9913517903614,
+   "r": 60
+  }
+ },
+ {
+  "pilot_id": "p4810f053",
+  "tile": "207_r004_c003",
+  "field": "207",
+  "planted": null
+ },
+ {
+  "pilot_id": "pc0f1c3e2",
+  "tile": "208_r019_c026",
+  "field": "208",
+  "planted": {
+   "kind": "moving_object",
+   "level": "bright",
+   "x": 209.91464269807045,
+   "y": 691.3360834485153,
+   "r": 12.653558427468157
+  }
+ },
+ {
+  "pilot_id": "p4dda7184",
+  "tile": "209_r046_c006",
+  "field": "209",
+  "planted": null
+ },
+ {
+  "pilot_id": "pa82db180",
+  "tile": "207_r012_c032",
+  "field": "207",
+  "planted": {
+   "kind": "jet_outflow",
+   "level": "bright",
+   "x": 805.6698688949895,
+   "y": 411.0977665093645,
+   "r": 78.57006227725425
+  }
+ },
+ {
+  "pilot_id": "p365ea185",
+  "tile": "208_r030_c048",
+  "field": "208",
+  "planted": null
+ },
+ {
+  "pilot_id": "paa438f4a",
+  "tile": "209_r000_c012",
+  "field": "209",
+  "planted": {
+   "kind": "lens_arc",
+   "level": "faint",
+   "x": 350.4603951131995,
+   "y": 475.4233199214425,
+   "r": 42.1608124595233
+  }
+ },
+ {
+  "pilot_id": "p6352ecb4",
+  "tile": "212_r017_c007",
+  "field": "212",
+  "planted": null
+ },
+ {
+  "pilot_id": "pc52d5861",
+  "tile": "209_r019_c040",
+  "field": "209",
+  "planted": {
+   "kind": "lsb_galaxy",
+   "level": "faint",
+   "x": 404.1246597494708,
+   "y": 453.0224291531422,
+   "r": 60
+  }
+ },
+ {
+  "pilot_id": "pd17b7c61",
+  "tile": "210_r031_c016",
+  "field": "210",
+  "planted": null
+ },
+ {
+  "pilot_id": "pbf820a94",
+  "tile": "212_r019_c008",
+  "field": "212",
+  "planted": {
+   "kind": "moving_object",
+   "level": "faint",
+   "x": 254.26136791589227,
+   "y": 727.6676493511746,
+   "r": 10.729259837143513
+  }
+ },
+ {
+  "pilot_id": "p9b5e3d55",
+  "tile": "209_r036_c013",
+  "field": "209",
+  "planted": null
+ },
+ {
+  "pilot_id": "pa6a02667",
+  "tile": "209_r036_c039",
+  "field": "209",
+  "planted": {
+   "kind": "jet_outflow",
+   "level": "faint",
+   "x": 286.3848263474312,
+   "y": 843.8071256920296,
+   "r": 72.91717072518057
+  }
+ },
+ {
+  "pilot_id": "p02f6ab08",
+  "tile": "208_r022_c008",
+  "field": "208",
+  "planted": null
+ },
+ {
+  "pilot_id": "p86a3344d",
+  "tile": "212_r001_c022",
+  "field": "212",
+  "planted": {
+   "kind": "lens_arc",
+   "level": "medium",
+   "x": 743.6538552342956,
+   "y": 780.0747517729044,
+   "r": 65.7716624766136
+  }
+ },
+ {
+  "pilot_id": "p7d2d405f",
+  "tile": "208_r007_c006",
+  "field": "208",
+  "planted": null
+ },
+ {
+  "pilot_id": "p13a8758d",
+  "tile": "212_r017_c024",
+  "field": "212",
+  "planted": {
+   "kind": "lsb_galaxy",
+   "level": "medium",
+   "x": 829.3668112360688,
+   "y": 737.7918428158489,
+   "r": 60
+  }
+ },
+ {
+  "pilot_id": "p2cbbde5d",
+  "tile": "211_r019_c022",
+  "field": "211",
+  "planted": null
+ },
+ {
+  "pilot_id": "p732a8728",
+  "tile": "208_r038_c023",
+  "field": "208",
+  "planted": {
+   "kind": "moving_object",
+   "level": "medium",
+   "x": 607.9019762242648,
+   "y": 740.5071455315399,
+   "r": 21.08921682740025
+  }
+ },
+ {
+  "pilot_id": "p7053949b",
+  "tile": "212_r012_c009",
+  "field": "212",
+  "planted": null
+ },
+ {
+  "pilot_id": "p3a00044c",
+  "tile": "211_r010_c016",
+  "field": "211",
+  "planted": {
+   "kind": "jet_outflow",
+   "level": "medium",
+   "x": 793.9950972865809,
+   "y": 448.70173387745456,
+   "r": 51.09394551732364
+  }
+ },
+ {
+  "pilot_id": "p4949092a",
+  "tile": "211_r029_c017",
+  "field": "211",
+  "planted": null
+ },
+ {
+  "pilot_id": "p68bc13fc",
+  "tile": "211_r030_c022",
+  "field": "211",
+  "planted": {
+   "kind": "lens_arc",
+   "level": "bright",
+   "x": 165.0170940024333,
+   "y": 389.8885203334958,
+   "r": 75.24462807802993
+  }
+ },
+ {
+  "pilot_id": "pb88ca10c",
+  "tile": "210_r029_c018",
+  "field": "210",
+  "planted": null
+ },
+ {
+  "pilot_id": "pee2a1709",
+  "tile": "208_r041_c036",
+  "field": "208",
+  "planted": {
+   "kind": "lsb_galaxy",
+   "level": "bright",
+   "x": 682.7471845668143,
+   "y": 811.6183385686968,
+   "r": 60
+  }
+ },
+ {
+  "pilot_id": "pb8e9816d",
+  "tile": "210_r026_c020",
+  "field": "210",
+  "planted": null
+ },
+ {
+  "pilot_id": "p81dc4486",
+  "tile": "209_r040_c036",
+  "field": "209",
+  "planted": {
+   "kind": "moving_object",
+   "level": "bright",
+   "x": 542.2420653849712,
+   "y": 589.5388532237544,
+   "r": 15.690776636317946
+  }
+ },
+ {
+  "pilot_id": "p964f77f8",
+  "tile": "211_r023_c003",
+  "field": "211",
+  "planted": null
+ },
+ {
+  "pilot_id": "pb9bf0a97",
+  "tile": "212_r021_c000",
+  "field": "212",
+  "planted": {
+   "kind": "jet_outflow",
+   "level": "bright",
+   "x": 831.0727418363888,
+   "y": 180.20948560619863,
+   "r": 46.22393475527841
+  }
+ },
+ {
+  "pilot_id": "p7158b4a8",
+  "tile": "208_r029_c012",
+  "field": "208",
+  "planted": null
+ },
+ {
+  "pilot_id": "p5925aa49",
+  "tile": "210_r010_c041",
+  "field": "210",
+  "planted": {
+   "kind": "lens_arc",
+   "level": "faint",
+   "x": 385.6673243261255,
+   "y": 833.856834295162,
+   "r": 72.9888334034416
+  }
+ },
+ {
+  "pilot_id": "p867d6fd1",
+  "tile": "207_r011_c018",
+  "field": "207",
+  "planted": null
+ },
+ {
+  "pilot_id": "pa3a0c146",
+  "tile": "210_r025_c042",
+  "field": "210",
+  "planted": {
+   "kind": "lsb_galaxy",
+   "level": "faint",
+   "x": 444.6786103735417,
+   "y": 238.31455429912145,
+   "r": 60
+  }
+ },
+ {
+  "pilot_id": "p9ada028e",
+  "tile": "210_r003_c044",
+  "field": "210",
+  "planted": null
+ },
+ {
+  "pilot_id": "p956c0279",
+  "tile": "212_r004_c023",
+  "field": "212",
+  "planted": {
+   "kind": "moving_object",
+   "level": "faint",
+   "x": 441.3299358817487,
+   "y": 333.38342773331004,
+   "r": 19.494409506334616
+  }
+ },
+ {
+  "pilot_id": "p2dbfdc08",
+  "tile": "212_r014_c013",
+  "field": "212",
+  "planted": null
+ },
+ {
+  "pilot_id": "p3e081a14",
+  "tile": "211_r012_c043",
+  "field": "211",
+  "planted": {
+   "kind": "jet_outflow",
+   "level": "faint",
+   "x": 753.7149441056916,
+   "y": 292.3788637558637,
+   "r": 78.92056174765884
+  }
+ },
+ {
+  "pilot_id": "pb94d77d2",
+  "tile": "212_r013_c021",
+  "field": "212",
+  "planted": null
+ },
+ {
+  "pilot_id": "p1c0131b3",
+  "tile": "210_r010_c029",
+  "field": "210",
+  "planted": {
+   "kind": "lens_arc",
+   "level": "medium",
+   "x": 774.5358022166681,
+   "y": 444.3242294936949,
+   "r": 97.89228556319661
+  }
+ },
+ {
+  "pilot_id": "p10414802",
+  "tile": "209_r023_c000",
+  "field": "209",
+  "planted": null
+ },
+ {
+  "pilot_id": "p41923d68",
+  "tile": "209_r012_c036",
+  "field": "209",
+  "planted": {
+   "kind": "lsb_galaxy",
+   "level": "medium",
+   "x": 629.4034476046002,
+   "y": 778.8805924463289,
+   "r": 60
+  }
+ },
+ {
+  "pilot_id": "p18cec05b",
+  "tile": "207_r013_c015",
+  "field": "207",
+  "planted": null
+ }
+]
