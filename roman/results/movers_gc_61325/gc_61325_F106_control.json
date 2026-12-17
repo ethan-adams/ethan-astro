@@ -1,0 +1,263 @@
+[
+ {
+  "name": "1240 Centenaria (1932 CD)",
+  "V": 15.4,
+  "exposures_covering": 3,
+  "detected_in": 3,
+  "track": 1655,
+  "track_hits": 3,
+  "trail_aligned": 0
+ },
+ {
+  "name": "12701 Chenier (1990 GE)",
+  "V": 19.6,
+  "exposures_covering": 2,
+  "detected_in": 2,
+  "track": 1156,
+  "track_hits": 3,
+  "trail_aligned": 1
+ },
+ {
+  "name": "135786 (2002 RL84)",
+  "V": 21.0,
+  "exposures_covering": 2,
+  "detected_in": 2,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "182845 (2002 CK60)",
+  "V": 21.3,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "101296 (1998 SE127)",
+  "V": 21.4,
+  "exposures_covering": 1,
+  "detected_in": 1,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "274077 (2007 YK34)",
+  "V": 21.4,
+  "exposures_covering": 2,
+  "detected_in": 2,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "439905 (2000 WY136)",
+  "V": 22.0,
+  "exposures_covering": 3,
+  "detected_in": 3,
+  "track": 32,
+  "track_hits": 3,
+  "trail_aligned": 3
+ },
+ {
+  "name": "372367 (2009 KP7)",
+  "V": 22.1,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "403861 (2011 UT385)",
+  "V": 22.7,
+  "exposures_covering": 2,
+  "detected_in": 2,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "678951 (2018 CV5)",
+  "V": 22.7,
+  "exposures_covering": 3,
+  "detected_in": 1,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "470457 (2007 YH67)",
+  "V": 22.9,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "474785 (2005 QX139)",
+  "V": 22.9,
+  "exposures_covering": 2,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2013 PR135)",
+  "V": 23.0,
+  "exposures_covering": 2,
+  "detected_in": 1,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "526767 (2006 WS208)",
+  "V": 23.1,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "641559 (2004 CK135)",
+  "V": 23.1,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "815930 (2010 VM203)",
+  "V": 23.1,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2016 TT114)",
+  "V": 23.1,
+  "exposures_covering": 2,
+  "detected_in": 2,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "808497 (2018 AF69)",
+  "V": 23.2,
+  "exposures_covering": 3,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2022 SV91)",
+  "V": 23.3,
+  "exposures_covering": 3,
+  "detected_in": 3,
+  "track": 504,
+  "track_hits": 3,
+  "trail_aligned": 3
+ },
+ {
+  "name": "(2019 MB40)",
+  "V": 23.4,
+  "exposures_covering": 2,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2007 CM20)",
+  "V": 23.8,
+  "exposures_covering": 3,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2023 UT84)",
+  "V": 23.8,
+  "exposures_covering": 3,
+  "detected_in": 2,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "654936 (2015 FS158)",
+  "V": 23.9,
+  "exposures_covering": 3,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "788851 (2017 FN181)",
+  "V": 23.9,
+  "exposures_covering": 2,
+  "detected_in": 1,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2016 QZ163)",
+  "V": 24.0,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2014 HV652)",
+  "V": 24.4,
+  "exposures_covering": 2,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2018 PT38)",
+  "V": 24.5,
+  "exposures_covering": 2,
+  "detected_in": 1,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2015 FJ207)",
+  "V": 24.6,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ },
+ {
+  "name": "(2016 JP111)",
+  "V": 24.6,
+  "exposures_covering": 1,
+  "detected_in": 0,
+  "track": null,
+  "track_hits": 0,
+  "trail_aligned": 0
+ }
+]

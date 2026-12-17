@@ -15,9 +15,11 @@ dependencies = [
     "pillow>=13.0.0",
     "pyarrow>=26.0.1",
     "pyavm>=0.9.10",
+    "reproject>=0.21.0",
     "roman-datamodels>=1.2.0",
     "scikit-image>=0.26.0",
     "scipy>=1.18.1",
+    "sep>=1.4.1",
     "tifffile>=2026.12.12",
     "zarr>=3.4.2",
 ]
