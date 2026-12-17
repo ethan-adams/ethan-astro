@@ -1,0 +1,54 @@
+{
+  "n_windows": 1200,
+  "n_asteroids": 718,
+  "phys_model_rows": 719,
+  "p_value_units": "percent (max 99.64, 788 of 1200 rows > 1)",
+  "windows_p_ge_5pct": 481,
+  "windows_p_lt_1pct": 412,
+  "windows_snr_lt_1": 327,
+  "windows_snr_ge_3": 131,
+  "windows_weak_and_low_snr": 200,
+  "asteroids_all_windows_weak": 40,
+  "asteroids_best_snr_window_weak": 158,
+  "median_snr": 1.3200000524520874,
+  "median_p_value_pct": 2.2799999713897705,
+  "period_h_min_median_max": [
+    7.007999897003174,
+    18.145999908447266,
+    226.5240020751953
+  ],
+  "windows_spin_period_known": 972,
+  "windows_spin_confound": 88,
+  "windows_near_6h_multiple_2pct": 256,
+  "windows_near_6h_multiple_plus_3h_2pct": 257,
+  "period_spikes_2pct": {
+    "12h": {
+      "in_bin": 41,
+      "neighbour_mean": 27.0
+    },
+    "18h": {
+      "in_bin": 23,
+      "neighbour_mean": 15.0
+    },
+    "24h": {
+      "in_bin": 13,
+      "neighbour_mean": 14.0
+    }
+  },
+  "asteroid_classes": {
+    "none": 430,
+    "gaia_prior": 263,
+    "confirmed": 13,
+    "other_report": 12
+  },
+  "asteroids_none_with_any_strong_window": 394,
+  "asteroids_none_best_snr_ge_3": 47,
+  "known": {
+    "confirmed_asteroids_detected": 13,
+    "confirmed_windows": 20,
+    "windows_with_listed_period_in_range": 20,
+    "windows_period_match_10pct": 5,
+    "asteroids_with_listed_period_in_range": 13,
+    "asteroids_any_window_match": 5
+  }
+}

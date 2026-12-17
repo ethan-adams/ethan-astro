@@ -1,0 +1,67 @@
+{
+  "pre_registered": {
+    "1_known_binary_period_agreement": {
+      "asteroids_matched": 5,
+      "asteroids_tested": 13,
+      "windows_matched": 5,
+      "windows_tested": 20,
+      "threshold": ">= 50% of asteroids"
+    },
+    "2_top_redetection": {
+      "re_detected": 11,
+      "n": 30,
+      "significant_other_period": 6,
+      "not_re_detected": 13,
+      "threshold": ">= 30%"
+    },
+    "3_control_false_alarms": {
+      "significant": 2,
+      "n": 10,
+      "insufficient_skipped": 5,
+      "significant_ids": [
+        177,
+        930
+      ],
+      "threshold": "<= 2 of 10"
+    }
+  },
+  "top_redetected_by_prior_class": {
+    "none": 5,
+    "gaia_prior": 5,
+    "confirmed": 1
+  },
+  "top_redetected_none_ids": [
+    1776,
+    3385,
+    2424,
+    1512,
+    7325
+  ],
+  "top_gaia_p_ge_5pct": 6,
+  "top_gaia_p_ge_5pct_redetected": 0,
+  "top_period_match_any_fap": 17,
+  "top_alias_of_6h_spin": 5,
+  "known_redetected": 5,
+  "known_our_peak_matches_gaia_any_fap": 9,
+  "known_gaia_period_is_literature_period": 3,
+  "known_redetected_and_gaia_is_literature": 2,
+  "known_redetected_ids": [
+    9069,
+    31450,
+    1879,
+    4337,
+    55637
+  ],
+  "exploratory": {
+    "top_windows_less_than_one_cycle": 11,
+    "top_redetected_less_than_one_cycle": 8,
+    "top_redetected_none_less_than_one_cycle": 5,
+    "top_redetected_at_least_1p5_cycles": 2,
+    "top_redetected_at_least_1p5_cycles_ids": [
+      13558,
+      9644
+    ],
+    "top_median_transits": 12.0,
+    "known_median_transits": 22.0
+  }
+}

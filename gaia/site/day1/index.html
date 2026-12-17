@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax day one</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<style>
+/* VOICE everyday learning report, honest lab notebook
+   IDEA an observatory night log: results pinned up as white photographic plates on a dark desk
+   PICTURE the real figures from today's runs, each with what to notice beside it
+   COLOUR night #0b0e17, starlight #e9edf6, planet blue #6cc3ff, coral #ff7a59 for dead ends, green #8fd19e for passes
+   TYPE Instrument Serif titles and big figures, Instrument Sans text
+   LAYOUT title and scoreboard across; each result is figure left, notes right; options as four columns, stack on phone */
+:root{color-scheme:dark;--bg:#0b0e17;--panel:#131828;--rule:#262d42;--ink:#e9edf6;--soft:#a9b1c4;--blue:#6cc3ff;--coral:#ff7a59;--green:#8fd19e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:1px solid var(--rule)}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
+h3{font:600 18px "Instrument Sans",sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--soft);margin-top:14px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:20px;margin-top:30px;border-top:1px solid var(--rule);padding-top:22px}
+.num{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(38px,4.5vw,52px);line-height:1;white-space:nowrap}
+.num small{font-size:18px;color:var(--soft);margin-left:4px}
+.lab{font-size:15px;color:var(--soft);margin-top:6px;max-width:24ch}
+.ok{color:var(--green)}.bad{color:var(--coral)}
+.res{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:start}
+.plate{background:#fff;border-radius:4px;padding:10px;box-shadow:0 1px 0 #ffffff22,0 10px 30px #0006}
+.plate img{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--soft);margin-top:10px}
+.notice{border-left:2px solid var(--blue);padding-left:14px;margin:14px 0}
+.notice b{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.t-ok{background:#1c2a1f;color:var(--green)}.t-bad{background:#3a2019;color:var(--coral)}
+.stack{display:grid;gap:clamp(22px,3vw,40px)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.opt{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.opt.rec{border-color:var(--blue)}
+.opt .letter{font-family:"Instrument Serif",Georgia,serif;font-size:40px;line-height:1;color:var(--blue)}
+.opt p{color:var(--soft);margin:0;font-size:15px}
+.opt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:auto 0 0;font-size:14px;border-top:1px solid var(--rule);padding-top:10px}
+.opt dt{color:var(--soft)}.opt dd{margin:0}
+.pick{margin-top:18px;font-size:17px}
+.pick b{color:var(--blue);font-weight:600}
+ul{margin:0;padding-left:1.1em;color:var(--soft)}
+li{margin-bottom:8px;max-width:70ch}
+li b{color:var(--ink);font-weight:500}
+code{font-size:14px;overflow-wrap:anywhere}
+a{color:var(--blue)}
+.foot{font-size:14px;color:var(--soft)}
+@media(max-width:1000px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>Day one: our fitter matches Gaia, and both hunts came back mostly fakes</h1>
+<p class="lede">That is a good day. The tool we built reproduces Gaia's own answers, so we can trust it on new stars. And the rules we wrote down before looking killed two tempting leads before they could fool us. Below: what happened, what to notice in each plot, and four places we could hunt next. You pick.</p>
+<div class="score">
+  <div><div class="num ok">21<small>of 21</small></div><div class="lab">Gaia orbit periods our fitter rebuilt blind from raw data, all within 3 error bars</div></div>
+  <div><div class="num">0.15<small>mas</small></div><div class="lab">Smallest wobble we catch half the time, on a typical star</div></div>
+  <div><div class="num bad">65 to 90<small>%</small></div><div class="lab">Of Gaia's best "unseen heavy companion" stars that look like ordinary touching pairs</div></div>
+  <div><div class="num bad">0</div><div class="lab">Credible new asteroid moons in Gaia's 1,200 detections</div></div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap stack">
+<div class="res">
+  <div><div class="plate"><img src="img/gate.png" alt="Our fitted periods and orbit sizes against Gaia's published values for 21 stars, all on the diagonal"></div>
+  <div class="cap">Each dot is one star. Left: orbit period. Right: wobble size. Dashed line is perfect agreement.</div></div>
+  <div>
+    <span class="tag t-ok">Gate passed</span>
+    <h2>Our own fitter matches Gaia</h2>
+    <p>We took Gaia's raw one-dimensional readings for 21 stars with published orbits, including TZ Ari and Gliese 876, and searched for the orbit blind, from 10 to 4,000 days. We wrote the pass rules down before running it.</p>
+    <p class="notice"><b>What to notice:</b> every dot sits on the line. The one with huge error bars, HD 221585, is a star where the data can't pin the orbit's shape, so the size floats. That's an honest "can't tell", not a disagreement.</p>
+    <p>Typical miss on period: a quarter of Gaia's own error bar. Our fits are never worse than Gaia's.</p>
+  </div>
+</div>
+<div class="res">
+  <div><div class="plate"><img src="img/inject.png" alt="Detection efficiency map for fake orbits planted in 40 real stars"></div>
+  <div class="cap">4,800 fake orbits planted in 40 real stars. Dark blue means we found it.</div></div>
+  <div>
+    <span class="tag t-ok">Limits measured</span>
+    <h2>What we can and can't see</h2>
+    <p>Planting fake orbits in real data tells us our reach. Vertical axis: orbit size compared with the noise in one Gaia reading. Horizontal: orbit period.</p>
+    <p class="notice"><b>What to notice:</b> the orange 50% line is flat from 20 to 1,200 days. Then it shoots up at the dotted line: once an orbit takes longer than Gaia's 4.8 years of data, we can see something is there but can't measure its period.</p>
+    <p>One warning sign: 3 of the 40 "single" stars, with nothing planted, still triggered a detection, all at 1,400 days or longer. Either our noise test is too lenient at long periods, or those stars have real companions Gaia never published. That's option B below.</p>
+  </div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap stack">
+<div class="res">
+  <div><div class="plate"><img src="img/folds.jpg" alt="Grid of TESS light curves for 20 candidate stars, several with flat-bottomed dips"></div>
+  <div class="cap">TESS brightness of the 20 brightest candidates, folded at Gaia's period. Black: TESS. Red: what Gaia's model predicted.</div></div>
+  <div>
+    <span class="tag t-bad">Lead killed</span>
+    <h2>Hunt 1: stars stretched by something unseen</h2>
+    <p>A star with a heavy, dark partner (a neutron star, say) gets pulled into an egg shape and its brightness rises and falls twice per orbit. Gaia listed 6,224 such candidates. Its paper on them isn't due until 2027.</p>
+    <p class="notice"><b>What to notice:</b> look for dips with <b>flat bottoms</b> (bottom row, second from left, for example). A flat bottom means one star is passing completely behind another star. A dark object can't do that. Also notice where black dips deeper than red: the real swing is bigger than Gaia's model.</p>
+    <p>Of the 184 strongest candidates that other surveys had already typed, 91% are eclipsing or contact binaries. Only 4% are the egg-shaped kind. Gaia got every period right; it got the cause wrong.</p>
+  </div>
+</div>
+<div class="res">
+  <div><div class="plate"><img src="img/kuiper.png" alt="Asteroid 1776 Kuiper: two clumps of data with a large fitted wave through an empty gap"></div>
+  <div class="cap">(1776) Kuiper, Gaia's single strongest asteroid-moon detection.</div></div>
+  <div>
+    <span class="tag t-bad">Lead killed</span>
+    <h2>Hunt 2: moons around asteroids</h2>
+    <p>A moon tugs its asteroid back and forth, so Gaia looked for tiny wobbles in 718 asteroids' positions.</p>
+    <p class="notice"><b>What to notice:</b> all the data sits in two clumps at the top. The 12 milliarcsecond dip in the middle has no data in it at all. The "signal" is a curve drawn across a gap. Most top detections cover less than one full orbit like this.</p>
+    <p>For the 13 asteroids with moons already known, Gaia's period matched the real one in only 5. Our pass rule needed at least half. No new moon survived.</p>
+  </div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Pick where we hunt next</h2>
+<p>Each option names what it could produce, how crowded it is, and what it teaches you. You can pick more than one; agents run in parallel.</p>
+<div class="opts">
+  <div class="opt rec"><div class="letter">A</div><h3>Publish the fakes</h3>
+    <p>Turn hunt 1 into a short paper: Gaia's best compact-companion list is mostly contact binaries. First fix our classifier, which missed the flat bottoms, and test it on planted signals.</p>
+    <dl><dt>Produces</dt><dd>Your first paper (Research Notes of the AAS)</dd><dt>Crowding</dt><dd>Low until Gaia's 2027 paper</dd><dt>Time</dt><dd>About a week</dd><dt>You learn</dt><dd>Binary stars, light curves, writing it up</dd></dl></div>
+  <div class="opt rec"><div class="letter">B</div><h3>Hidden long orbits</h3>
+    <p>Our fitter flagged stars Gaia called single that show 1,400 to 1,700 day wobbles. First make the noise test honest at long periods, then search a larger set.</p>
+    <dl><dt>Produces</dt><dd>Possible new companions</dd><dt>Crowding</dt><dd>Medium; this angle is ours</dd><dt>Time</dt><dd>Weeks</dd><dt>You learn</dt><dd>Orbits, search statistics</dd></dl></div>
+  <div class="opt"><div class="letter">C</div><h3>Neutron-star partners</h3>
+    <p>Gaia's black hole search skipped partners of 1.2 to 5 Sun masses. 765 candidates sit there. Our fitter can recheck each from raw data.</p>
+    <dl><dt>Produces</dt><dd>Dead-star candidates</dd><dt>Crowding</dt><dd>High; expert groups racing</dd><dt>Time</dt><dd>Weeks</dd><dt>You learn</dt><dd>Stellar remnants, masses</dd></dl></div>
+  <div class="opt"><div class="letter">D</div><h3>Gaia planets to TESS</h3>
+    <p>Check Gaia's 1,007 transiting-planet candidates against TESS and submit the good ones to ExoFOP, the TESS follow-up program.</p>
+    <dl><dt>Produces</dt><dd>Planet candidates; a path onto team papers</dd><dt>Crowding</dt><dd>High, fast community</dd><dt>Time</dt><dd>Ongoing</dd><dt>You learn</dt><dd>Transits, joining a pro team</dd></dl></div>
+</div>
+<p class="pick">My pick: <b>A and B together.</b> A gets your name on a real paper soon and runs the whole pipeline end to end once. B is the discovery bet that only our own tools set up.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Things I'm tracking</h2>
+<ul>
+<li><b>Gaia-3, one of 14 planets with an official Gaia name, is marked SPURIOUS</b> in DR4's own candidate table.</li>
+<li><b>Gaia's orbit-size errors look too small for weak orbits.</b> Our error bars are wider when the wobble is close to the noise.</li>
+<li><b>A professional co-author.</b> Option A would be the right moment to reach out to one.</li>
+<li><b>Disk:</b> about 7 GB free. Everything runs remotely for now.</li>
+</ul>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<p class="foot">Data: ESA Gaia DR4 (released 2026-12-02), NASA TESS via MAST, AAVSO VSX, the Johnston archive of asteroid moons. Every number on this page comes from a script in the parallax repo: <code>docs/methods/epoch-astrometry.md</code>, <code>docs/research/lane1-probe.md</code>, <code>docs/research/lane4-probe.md</code>.</p>
+</div></section>
+</body>
+</html>

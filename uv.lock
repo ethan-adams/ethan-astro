@@ -541,6 +541,55 @@ wheels = [
 ]
 
 [[package]]
+name = "ethan-astro"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "asdf" },
+    { name = "astropy" },
+    { name = "astroquery" },
+    { name = "imagecodecs" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "pillow" },
+    { name = "pyarrow" },
+    { name = "pyavm" },
+    { name = "roman-datamodels" },
+    { name = "scikit-image" },
+    { name = "scipy" },
+    { name = "tifffile" },
+    { name = "zarr" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "asdf", specifier = ">=6.0.0" },
+    { name = "astropy", specifier = ">=8.0.3" },
+    { name = "astroquery", specifier = ">=0.4.12" },
+    { name = "imagecodecs", specifier = ">=2026.11.11" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "numpy", specifier = ">=2.5.5" },
+    { name = "pandas", specifier = ">=3.1.2" },
+    { name = "pillow", specifier = ">=13.0.0" },
+    { name = "pyarrow", specifier = ">=26.0.1" },
+    { name = "pyavm", specifier = ">=0.9.10" },
+    { name = "roman-datamodels", specifier = ">=1.2.0" },
+    { name = "scikit-image", specifier = ">=0.26.0" },
+    { name = "scipy", specifier = ">=1.18.1" },
+    { name = "tifffile", specifier = ">=2026.12.12" },
+    { name = "zarr", specifier = ">=3.4.2" },
+]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=9.2.0" }]
+
+[[package]]
 name = "fonttools"
 version = "4.69.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1632,55 +1681,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/c2/3c/26d7a147a1e4e25f0
 wheels = [
     { url = "https://files.pythonhosted.org/packages/cf/18/06a2d4227b8e60ad3ef05f64486cb4e05659089cd92ad1cbf8f34a3bf158/roman_datamodels-1.2.0-py3-none-any.whl", hash = "sha256:e20614180f3f0b839aa30fe864bd1332047daf8d188b1e9666476509fd8c0883", size = 45397, upload-time = "2026-10-15T17:48:43.381Z" },
 ]
-
-[[package]]
-name = "romanscan"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "asdf" },
-    { name = "astropy" },
-    { name = "astroquery" },
-    { name = "imagecodecs" },
-    { name = "matplotlib" },
-    { name = "numpy" },
-    { name = "pandas" },
-    { name = "pillow" },
-    { name = "pyarrow" },
-    { name = "pyavm" },
-    { name = "roman-datamodels" },
-    { name = "scikit-image" },
-    { name = "scipy" },
-    { name = "tifffile" },
-    { name = "zarr" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "asdf", specifier = ">=6.0.0" },
-    { name = "astropy", specifier = ">=8.0.3" },
-    { name = "astroquery", specifier = ">=0.4.12" },
-    { name = "imagecodecs", specifier = ">=2026.11.11" },
-    { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "numpy", specifier = ">=2.5.5" },
-    { name = "pandas", specifier = ">=3.1.2" },
-    { name = "pillow", specifier = ">=13.0.0" },
-    { name = "pyarrow", specifier = ">=26.0.1" },
-    { name = "pyavm", specifier = ">=0.9.10" },
-    { name = "roman-datamodels", specifier = ">=1.2.0" },
-    { name = "scikit-image", specifier = ">=0.26.0" },
-    { name = "scipy", specifier = ">=1.18.1" },
-    { name = "tifffile", specifier = ">=2026.12.12" },
-    { name = "zarr", specifier = ">=3.4.2" },
-]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 
 [[package]]
 name = "scikit-image"

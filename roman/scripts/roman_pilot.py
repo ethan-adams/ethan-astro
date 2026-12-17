@@ -20,8 +20,8 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(__file__)
-TILES = os.path.join(HERE, "..", "data", "tiles")
-PILOT = os.path.join(HERE, "..", "data", "pilot")
+TILES = os.path.join(HERE, "..", "..", "data", "roman", "tiles")
+PILOT = os.path.join(HERE, "..", "..", "data", "roman", "pilot")
 TRUTH = os.path.join(HERE, "..", "results", "claude_pilot", "pilot_truth.json")
 LEVELS = {"faint": 0.35, "medium": 0.7, "bright": 1.2}
 

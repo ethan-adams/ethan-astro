@@ -25,7 +25,7 @@ import zarr
 from PIL import Image
 
 warnings.filterwarnings("ignore")
-ROOT = os.path.join(os.path.dirname(__file__), "..", "data")
+ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "roman")
 OUT = os.path.join(ROOT, "tiles")
 TILE, STRIDE = 1024, 896
 NAMES = {"207": "Fornax A", "208": "Orion Nebula", "209": "Galactic Center",

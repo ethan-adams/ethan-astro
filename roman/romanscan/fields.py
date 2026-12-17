@@ -6,8 +6,9 @@ import warnings
 
 import numpy as np
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.environ.get("ROMANSCAN_DATA", os.path.join(REPO, "data"))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the roman/ project folder
+TOP = os.path.dirname(REPO)
+DATA = os.environ.get("ROMANSCAN_DATA", os.path.join(TOP, "data", "roman"))
 
 NAMES = {"207": "Fornax A", "208": "Orion Nebula", "209": "Galactic Center",
          "210": "LMC Bar", "211": "Gum 31", "212": "Abell 3128"}

@@ -1,0 +1,25 @@
+{
+  "CONTROL": {
+    "not significant": 8,
+    "insufficient": 5,
+    "significant": 2,
+    "n": 15,
+    "alias_matches": 0,
+    "period_match_any_fap": 0
+  },
+  "KNOWN": {
+    "re-detected": 5,
+    "not re-detected": 5,
+    "n": 10,
+    "alias_matches": 0,
+    "period_match_any_fap": 9
+  },
+  "TOP": {
+    "not re-detected": 13,
+    "re-detected": 11,
+    "significant, other period": 6,
+    "n": 30,
+    "alias_matches": 5,
+    "period_match_any_fap": 17
+  }
+}

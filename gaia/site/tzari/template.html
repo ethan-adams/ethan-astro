@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peeling TZ Arietis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<style>
+/* VOICE everyday learning, a field notebook for one person becoming an astronomer
+   IDEA an astrometric plate: the measured path of one star, peeled layer by layer
+   PICTURE TZ Ari's real DR4 sky track, animated from full path to planet wobble, with Gaia's visits
+   COLOUR night sky #0b0e17, starlight #e9edf6, drift grey #8b93a7, parallax coral #ff7a59, planet blue #6cc3ff
+   TYPE Instrument Serif for titles and big figures, Instrument Sans for text
+   LAYOUT title across, plate 62% left with stage panel right; phone: title, plate, panel */
+:root{color-scheme:dark;--bg:#0b0e17;--panel:#131828;--rule:#262d42;--ink:#e9edf6;--soft:#a9b1c4;--drift:#8b93a7;--plx:#ff7a59;--orb:#6cc3ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px}
+.lede{font-size:17px;color:var(--soft);max-width:68ch;margin:14px 0 0}
+.lede b{color:var(--ink);font-weight:500}
+.plate{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.fig{position:relative;min-height:460px;background:radial-gradient(120% 90% at 30% 20%,#141a2c,#0b0e17 70%);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Instrument Sans",sans-serif;fill:var(--soft);paint-order:stroke;stroke:#0b0e17;stroke-width:4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.stages{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px "Instrument Sans",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--orb);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.time{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+.time output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft);min-width:4.5em}
+input[type=range]{flex:1;accent-color:var(--orb);height:44px}
+.side{display:flex;flex-direction:column;gap:18px}
+.step{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:20px}
+.step h3{font:600 17px "Instrument Sans",sans-serif;margin:0 0 6px}
+.step p{margin:0;color:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px}
+.num{font-family:"Instrument Serif",Georgia,serif;font-size:34px;line-height:1;white-space:nowrap}
+.num small{font-size:16px;color:var(--soft);margin-left:3px}
+.lab{font-size:14px;color:var(--soft);margin-top:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.rule{border-top:1px solid var(--rule)}
+p{max-width:68ch}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:#1a2033;border-radius:3px;overflow:hidden}
+.bar .tr span{display:block;height:100%;border-radius:3px}
+.bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.status{list-style:none;margin:0;padding:0}
+.status li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule)}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;justify-self:start;align-self:start;white-space:nowrap}
+.run{background:#16314a;color:var(--orb)}
+.next{background:#3a2019;color:var(--plx)}
+.done{background:#1c2a1f;color:#8fd19e}
+dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px 20px;margin:0}
+dt{font-weight:600}
+dd{margin:0;color:var(--soft)}
+code{font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
+a{color:var(--orb)}
+@media(max-width:860px){.plate,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .tr{grid-column:1/-1;order:3}.status li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>Peeling the path of TZ Arietis</h1>
+<p class="lede">Gaia DR4 came out yesterday. Here is one real star from it, 4.47 parsecs away. Strip out its drift across the sky and the yearly loop from Earth's orbit, and <b>what's left is a 0.52 milliarcsecond loop every 764 days: a planet tugging on its star.</b></p>
+
+<div class="plate">
+  <div>
+    <div class="fig" id="fig"><svg id="sky" role="img" aria-label="Sky track of TZ Arietis"></svg></div>
+    <div class="ctrl">
+      <div class="stages" role="group" aria-label="Peel stage">
+        <button id="s1" aria-pressed="true">1. Full path</button>
+        <button id="s2" aria-pressed="false">2. Remove drift</button>
+        <button id="s3" aria-pressed="false">3. Remove Earth's orbit</button>
+      </div>
+      <div class="time"><button id="play" aria-label="Play">Play</button><input id="t" type="range" min="0" max="1" value="0" aria-label="Date"><output id="tout"></output></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="step" id="stepbox"><h3 id="sh"></h3><p id="sp"></p></div>
+    <div class="figs" id="figs"></div>
+    <div class="key">
+      <span><i style="background:var(--ink)"></i>full path</span>
+      <span><i style="background:var(--plx)"></i>parallax</span>
+      <span><i style="background:var(--orb)"></i>planet wobble</span>
+      <span><i style="background:#fff;height:7px;width:7px;border-radius:50%"></i>Gaia visit</span>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap two">
+<div>
+<h2>0.52 milliarcseconds is a human hair seen from <span id="hair"></span> away</h2>
+<p>That's the whole signal. Gaia can see it because it measures each star hundreds of times. TZ Ari got <b id="nv"></b> visits and <b id="nc"></b> separate detector readings over 5.5 years. Each reading is only one-dimensional: the position along the direction Gaia was spinning at that moment. Those are the white ticks in stage 3. Rebuilding a 2D orbit from 1D slices taken at many angles is the core skill of this whole project.</p>
+<p class="note">Positions are relative to the star's place at 2017.5, DR4's reference epoch. East is left, as on the sky.</p>
+</div>
+<div>
+<h2>A minimum mass becomes a true mass</h2>
+<p>A Doppler survey found this planet in 2022 by the star's back-and-forth speed. That method can't see the orbit's tilt, so it only gives a minimum mass. Gaia sees the tilt (the orbit is about <span id="inc"></span>° from face-on), so the real mass falls out.</p>
+<div class="bars" id="bars"></div>
+<p class="note">Not a discovery: a 2026 study already argued for this higher mass. It's here because it is the cleanest worked example of the method. Star mass assumed 0.15 solar masses (Quirrenbach et al. 2022). Formal error bars come once our own fitter passes its gate. Side note: DR4's planet-candidate table doesn't flag TZ Ari as a known system.</p>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap two">
+<div>
+<h2>What's running right now</h2>
+<ul class="status">
+<li><span class="chip done">Done</span><div><b>Repo and data access.</b> <code>ethan-adams/parallax</code> (private). Queries go straight to ESA's archive; nothing bulk-downloaded.</div></li>
+<li><span class="chip run">Running</span><div><b>Landscape scout.</b> Maps what DR4 contains, what the Gaia team already claimed, and where the gaps are. Ends in 5 ranked lanes for us to pick from together.</div></li>
+<li><span class="chip run">Running</span><div><b>The reproduce gate.</b> Our own fitter rebuilds orbits from Gaia's raw 1D readings and must match Gaia's published answers on ~20 known systems before we trust it on anything unknown. Then we plant fake planets to measure what we can and can't find.</div></li>
+<li><span class="chip next">Next</span><div><b>You pick the lane.</b> With the scout's map and the gate's numbers, we choose where to hunt.</div></li>
+</ul>
+</div>
+<div>
+<h2>Words from today</h2>
+<dl>
+<dt>Astrometry</dt><dd>Measuring where stars are and how they move.</dd>
+<dt>Proper motion</dt><dd>A star's steady drift across the sky. TZ Ari's is <span id="pmt"></span> per year.</dd>
+<dt>Parallax</dt><dd>The yearly loop caused by Earth's orbit. Distance in parsecs is 1 divided by the parallax in arcseconds.</dd>
+<dt>Milliarcsecond (mas)</dt><dd>1/3,600,000 of a degree.</dd>
+<dt>Thiele-Innes elements</dt><dd>Four numbers (A, B, F, G) that encode an orbit's size, tilt and orientation in a form that's easy to fit.</dd>
+<dt>m sin i</dt><dd>Minimum mass from Doppler data. The unknown tilt <i>i</i> hides the rest.</dd>
+</dl>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<p class="note">Data: ESA Gaia DR4 (2026-12-02), source <code id="sid"></code>, tables <code>gaia_source</code>, <code>nss_two_body_orbit</code> and DataLink epoch astrometry. Built by <code>scripts/explainer_tzari.py</code> in the parallax repo. Planet minimum mass: Quirrenbach et al. 2022, A&amp;A 663, A48.</p>
+</div></section>
+
+<script>
+{
+const D = __DATA__;
+const N = D.yr.length;
+const $ = id => document.getElementById(id);
+const svg = $("sky"), fig = $("fig");
+const fmt = (x, d = 2) => x.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
+const pmTot = Math.hypot(D.pmra, D.pmdec) / 1000;
+const dist = 1000 / D.parallax;
+
+const STAGES = [
+  {w:[1,1], h:"1. The whole path", p:"Over Gaia's 5.5 years TZ Ari slides about 11 arcseconds across the sky. The slight wave on top is the yearly parallax loop. The planet is in there too, 400 times smaller than the wave.", col:"#e9edf6",
+   f:[[fmt(pmTot,2), "″/yr", "proper motion"], [fmt(D.parallax,1), "mas", "parallax"]]},
+  {w:[0,1], h:"2. Remove the drift", p:"Subtract the straight-line motion. What's left is parallax: the star traces Earth's orbit in reverse, once a year. Its size gives the distance. It's a flat line, not a loop, because TZ Ari sits almost in the plane of Earth's orbit, so we see that orbit edge-on. Notice the visits bunch at the two ends: Gaia's scanning pattern only looks this way at certain times of year.", col:"#ff7a59",
+   f:[[fmt(dist,2), "pc", "distance (1 ÷ parallax)"], [fmt(dist*3.2616,1), "ly", "light years"]]},
+  {w:[0,0], h:"3. Remove Earth's orbit", p:"Subtract the parallax too. A loop remains, 0.52 mas across, repeating every 764 days. Nothing local makes that; a planet does. Each white tick is one Gaia visit, pointing along the only direction it measured.", col:"#6cc3ff",
+   f:[[fmt(D.period,0), "days", "orbit period"], [fmt(D.a0,2), "mas", "wobble size"], [fmt(D.m_p_astrometry_mjup,2), "Mjup", "planet mass"]]}
+];
+let stage = 0, wNow = [1,1], tIdx = N - 1, playing = false, anim = null;
+$("t").max = N - 1; $("t").value = tIdx;
+
+const interp = (arr, yr) => {
+  let i = Math.min(N - 2, Math.max(0, Math.floor((yr - D.yr[0]) / (D.yr[1] - D.yr[0]))));
+  const f = (yr - D.yr[i]) / (D.yr[i+1] - D.yr[i]);
+  return [arr[i][0] + f*(arr[i+1][0]-arr[i][0]), arr[i][1] + f*(arr[i+1][1]-arr[i][1])];
+};
+const pos = (i, w) => [w[0]*D.pm[i][0] + w[1]*D.plx[i][0] + D.orb[i][0], w[0]*D.pm[i][1] + w[1]*D.plx[i][1] + D.orb[i][1]];
+const nice = v => { const p = 10 ** Math.floor(Math.log10(v)); for (const m of [5,2,1]) if (m*p <= v) return m*p; return p; };
+const lab = mas => mas >= 1000 ? fmt(mas/1000, mas >= 10000 ? 0 : 1).replace(/\.0$/,"") + "″" : (mas >= 1 ? fmt(mas,0) : fmt(mas,1).replace(/0$/,"")) + " mas";
+const mix = (a, b, f) => { const h = s => [1,3,5].map(k => parseInt(s.slice(k,k+2),16)); const A=h(a),B=h(b); return "rgb(" + A.map((x,k)=>Math.round(x+(B[k]-x)*f)).join(",") + ")"; };
+
+function draw() {
+  const W = fig.clientWidth, H = fig.clientHeight, m = W < 520 ? 22 : 40;
+  const P = Array.from({length:N}, (_, i) => pos(i, wNow));
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for (const [x,y] of P) { x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); }
+  const cx=(x0+x1)/2, cy=(y0+y1)/2, span=Math.max(x1-x0, (y1-y0)*(W-2*m)/(H-2*m-30), 1e-6);
+  const s = (W - 2*m) / span;
+  const X = x => W/2 - (x - cx)*s, Y = y => (H-24)/2 - (y - cy)*s;
+  const amt = wNow[0] + wNow[1];
+  const col = amt > 1 ? mix("#ff7a59","#e9edf6",amt-1) : mix("#6cc3ff","#ff7a59",amt);
+  const path = P.map(([x,y],i) => (i?"L":"M") + X(x).toFixed(1) + " " + Y(y).toFixed(1)).join("");
+  const done = P.slice(0, tIdx+1).map(([x,y],i) => (i?"L":"M") + X(x).toFixed(1) + " " + Y(y).toFixed(1)).join("");
+  const tNow = D.yr[tIdx];
+  let vis = "";
+  const L = W < 520 ? 9 : 13;
+  D.visits_yr.forEach((yr, k) => {
+    if (yr > tNow) return;
+    const pm = interp(D.pm, yr), pl = interp(D.plx, yr), o = D.visits_orb[k];
+    const vx = X(wNow[0]*pm[0] + wNow[1]*pl[0] + o[0]), vy = Y(wNow[0]*pm[1] + wNow[1]*pl[1] + o[1]);
+    const th = D.visits_scan[k] * Math.PI/180, a = Math.max(0, 1 - amt*3);
+    if (a > 0 && isFinite(th)) vis += `<line x1="${vx - Math.sin(th)*L}" y1="${vy - Math.cos(th)*L}" x2="${vx + Math.sin(th)*L}" y2="${vy + Math.cos(th)*L}" stroke="#fff" stroke-opacity="${(.55*a).toFixed(2)}" stroke-width="1.5"/>`;
+    vis += `<circle cx="${vx}" cy="${vy}" r="2.6" fill="#fff" fill-opacity=".9"/>`;
+  });
+  const [sx, sy] = P[tIdx];
+  const bar = nice(span * 0.28), bw = bar * s;
+  svg.innerHTML =
+    `<path d="${path}" fill="none" stroke="${col}" stroke-opacity=".22" stroke-width="1.5"/>` +
+    `<path d="${done}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>` + vis +
+    `<circle cx="${X(sx)}" cy="${Y(sy)}" r="11" fill="${col}" fill-opacity=".18"/><circle cx="${X(sx)}" cy="${Y(sy)}" r="5" fill="#fff"/>` +
+    `<line x1="${m}" y1="${H-22}" x2="${m+bw}" y2="${H-22}" stroke="#e9edf6" stroke-width="2"/>` +
+    `<line x1="${m}" y1="${H-27}" x2="${m}" y2="${H-17}" stroke="#e9edf6"/><line x1="${m+bw}" y1="${H-27}" x2="${m+bw}" y2="${H-17}" stroke="#e9edf6"/>` +
+    `<text x="${m+bw+10}" y="${H-17}">${lab(bar)}</text>` +
+    `<text x="${W-m}" y="${H-17}" text-anchor="end">← East · North ↑</text>`;
+  $("tout").textContent = tNow.toFixed(1);
+}
+const ro = new ResizeObserver(draw); ro.observe(fig);
+
+function setStage(k) {
+  stage = k;
+  STAGES.forEach((_, j) => $("s"+(j+1)).setAttribute("aria-pressed", j === k));
+  const S = STAGES[k];
+  $("sh").textContent = S.h; $("sp").textContent = S.p;
+  $("figs").innerHTML = S.f.map(([v,u,l]) => `<div><div class="num">${v}<small>${u}</small></div><div class="lab">${l}</div></div>`).join("");
+  const from = wNow.slice(), to = S.w, t0 = performance.now();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  cancelAnimationFrame(anim);
+  const step = now => {
+    let f = reduce ? 1 : Math.min(1, (now - t0) / 1100); f = f < .5 ? 2*f*f : 1 - ((-2*f+2)**2)/2;
+    // ease in log space so each layer shrinks smoothly across 3 orders of magnitude
+    wNow = from.map((a, i) => { const b = to[i]; const la = Math.log(a + 1e-3), lb = Math.log(b + 1e-3); return Math.max(0, Math.exp(la + (lb - la)*f) - 1e-3); });
+    draw(); if (f < 1) anim = requestAnimationFrame(step); else { wNow = to.slice(); draw(); }
+  };
+  anim = requestAnimationFrame(step);
+}
+[0,1,2].forEach(k => $("s"+(k+1)).addEventListener("click", () => setStage(k)));
+$("t").addEventListener("input", e => { tIdx = +e.target.value; draw(); });
+let loop = null;
+$("play").addEventListener("click", () => {
+  playing = !playing; $("play").textContent = playing ? "Pause" : "Play";
+  if (playing) { if (tIdx >= N-1) tIdx = 0; const tick = () => { if (!playing) return; tIdx = Math.min(N-1, tIdx + 1); $("t").value = tIdx; draw(); if (tIdx < N-1) loop = requestAnimationFrame(tick); else { playing = false; $("play").textContent = "Play"; } }; loop = requestAnimationFrame(tick); }
+  else cancelAnimationFrame(loop);
+});
+
+$("hair").textContent = fmt(D.hair_km, 0) + " km";
+$("nv").textContent = D.n_visits; $("nc").textContent = D.n_ccd;
+$("inc").textContent = fmt(Math.abs(180 - D.inc) < D.inc ? 180 - D.inc : D.inc, 0);
+$("pmt").textContent = fmt(pmTot, 2) + "″";
+$("sid").textContent = "Gaia DR4 " + D.source_id;
+const B = [["Doppler minimum (2022)", D.msini_rv, "#8b93a7"], ["Saturn, for scale", 0.299, "#3b4360"], ["Gaia orbit alone", D.m_p_astrometry_mjup, "#6cc3ff"], ["Doppler ÷ sin(tilt)", D.m_p_from_rv_mjup, "#6cc3ff"], ["Jupiter, for scale", 1, "#3b4360"]];
+$("bars").innerHTML = B.map(([l, v, c]) => `<div class="bar"><span>${l}</span><div class="tr"><span style="width:${(v*100).toFixed(1)}%;background:${c}"></span></div><b>${fmt(v,2)} Mjup</b></div>`).join("");
+setStage(0);
+}
+</script>
+</body>
+</html>
