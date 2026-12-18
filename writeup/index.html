@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunting new things in the sky</title>
+<meta name="claude:search" content="An illustrated writeup of an asteroid search in Roman Space Telescope images and the honest tests it went through, followed by a ranked menu of established ways to discover new things in public astronomy data. It includes an interactive microlensing explainer where you pick a planet and move the background star's path to see the light curve change. Dark night-sky page with real telescope image panels and simple bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--ink:#f3f7fb;--dim:#a9bdd0;--sky:#8fd3ff;--pink:#ff5c8a;--line:#22436a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band.deep{background:var(--deep)}
+.wrap{max-width:1240px;margin:0 auto}
+.read{max-width:68ch}
+h1{font-weight:300;font-size:clamp(34px,5.4vw,56px);line-height:1.05;margin:0 0 18px;letter-spacing:-.01em}
+h2{font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 14px}
+h3{font-weight:600;font-size:21px;margin:28px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--sky)}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--ink);max-width:62ch}
+.dim{color:var(--dim)}
+img{max-width:100%;height:auto;display:block;border-radius:6px}
+figure{margin:22px 0}
+figcaption{color:var(--dim);font-size:15px;margin-top:8px;max-width:75ch}
+.nav{display:flex;gap:20px;overflow-x:auto;padding:14px max(5vw,16px);background:var(--deep);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+.nav a{flex:none;text-decoration:none;color:var(--dim)}
+.nav a:hover{color:var(--ink)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:26px 0 6px}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero .figs{grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.fig b{display:block;font-size:clamp(34px,4.5vw,52px);font-weight:300;line-height:1}
+.fig span{color:var(--dim);font-size:15px}
+.fig.hot b{color:var(--pink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:18px;background:var(--sky);border-radius:3px}
+.bar i.p{background:var(--pink)}
+.bar i.g{background:#4d6a88}
+.bar em{font-style:normal;text-align:end;color:var(--dim)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:18px 0;counter-reset:s}
+.step{border-top:2px solid var(--sky);padding-top:10px}
+.step b{display:block;font-size:18px;margin-bottom:4px}
+.trap{border-left:3px solid var(--pink);padding:4px 0 4px 18px;margin:22px 0}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.diagram{overflow-x:auto}
+.diagram svg{width:100%;min-width:560px;height:auto;color:var(--ink)}
+.menu{display:grid;gap:0;margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) minmax(120px,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.row h3{margin:0 0 4px;font-size:19px}
+.row p{font-size:15px;margin:0 0 6px;color:var(--dim)}
+.row p b{color:var(--ink);font-weight:600}
+.fit{font-size:14px;color:var(--dim)}
+.fit i{display:block;height:10px;border-radius:3px;background:var(--sky);margin:6px 0 4px}
+.row.top .fit i{background:var(--pink)}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:18px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--deep);border-radius:8px;padding:12px}
+.panel svg{width:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.ctl button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#1a0610}
+.ctl button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.ctl label{font-size:15px;color:var(--dim);width:100%}
+input[type=range]{width:100%;max-width:520px;height:44px;accent-color:var(--pink)}
+.plan{display:grid;gap:14px;margin:18px 0}
+.plan div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.plan b{color:var(--sky);font-weight:600}
+.src{font-size:14px;color:var(--dim)}
+.src li{margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>No new asteroid yet. The better bet is microlensing, an established way to find planets.</h1>
+<div class="hero"><p class="lede">I built an asteroid finder for Roman's raw images. It works on known asteroids, but nothing new survived the checks, and one check turned out to be broken. The next step is to follow discovery methods that already have rules, open data and a place to report finds. The best fit for us is gravitational microlensing: learn it on Gaia's brand-new data release now, then aim it at Roman's planet survey in 2027.</p>
+<div class="figs">
+<div class="fig"><b>66</b><span>Roman images searched, over 6 hours</span></div>
+<div class="fig"><b>12</b><span>moving-object tracks found</span></div>
+<div class="fig"><b>3</b><span>of them known asteroids</span></div>
+<div class="fig hot"><b>0</b><span>new ones we can claim</span></div>
+</div></div>
+<figure>
+<img src="diffim.png" width="1320" height="473" alt="Three Roman image panels of the same spot: a 60 second exposure with stars and a short streak, a template made from other exposures with no streak, and the subtraction where only the streak remains.">
+<figcaption>The core trick of the asteroid finder, on real Roman data. Left: one 60 second exposure. Middle: the same patch built from 3 other exposures, where the asteroid has moved away. Right: subtract the middle from the left and the stars cancel. The short streak (circled) is asteroid 439905 moving during the exposure.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+<a href="#what">What I did</a><a href="#tests">The tests</a><a href="#methods">Methods with rules</a><a href="#lensing">Microlensing</a><a href="#plan">Plan</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="what">
+<div class="wrap">
+<h2>What I did, step by step</h2>
+<div class="two">
+<div class="read">
+<h3>1. Looked at the pretty pictures first, and that failed</h3>
+<p>Roman's press release came with huge colour images. Each colour was shot at a different time, so anything that moved or changed would show up as a dot of the wrong colour. I cut the images into 9,842 tiles and tested how well Claude could spot things I had planted in them.</p>
+<p>Claude found every bright plant and only a quarter of the faint ones. A code detector on the same images also failed its test, because press images are stretched and squashed into 8 bit colour, which hides faint signals. Lesson: <b>search with code on calibrated data, and use Claude to judge the short list</b>.</p>
+</div>
+<div>
+<p class="dim">Planted fakes found out of 30, by model</p>
+<div class="bars" id="pilot"></div>
+<p class="dim" style="margin-top:20px">Opus, by how bright the plant was</p>
+<div class="bars" id="pilotb"></div>
+</div>
+</div>
+
+<h3>2. Switched to the real data</h3>
+<p class="read">Behind the press images are calibrated files: single 60 second exposures, stacked images and star catalogues, all free from the archive. For one 0.2 degree patch near the centre of the Milky Way, Roman took 66 detector images over about 6 hours, in three infrared filters.</p>
+
+<h3>3. Subtracted the stars to find what moved</h3>
+<p class="read">That patch is so crowded with stars that comparing star lists failed. So for each image, the other images of the same sky were lined up and combined into a "nothing moves" template, then subtracted (the picture at the top). That cut each image from about 40,000 detections to about 10,000 leftovers, still mostly noise and star residue.</p>
+
+<h3>4. Joined the dots into tracks</h3>
+<p class="read">An asteroid smears into a short streak in 60 seconds, and the streak points the way it is moving. So the code keeps only leftovers that are streaked along their own path, links them within a visit into short tracks, then links short tracks hours apart into one straight path.</p>
+<figure class="diagram">
+<svg viewBox="0 0 900 250" role="img" aria-label="Three visits hours apart each show a short track of streaks; a real asteroid's tracks line up on one straight path, while a chance link joins tracks that do not share a direction.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="14" fill="currentColor">
+<text x="80" y="232" text-anchor="middle">Visit 1 (F106)</text><text x="450" y="232" text-anchor="middle">Visit 2, +2.5 h (F129)</text><text x="800" y="232" text-anchor="middle">Visit 3, +5 h (F158)</text>
+</g>
+<line x1="40" y1="160" x2="860" y2="70" stroke="#8fd3ff" stroke-width="1.5" stroke-dasharray="5 6"/>
+<g stroke="#8fd3ff" stroke-width="7" stroke-linecap="round">
+<line x1="50" y1="157" x2="62" y2="156"/><line x1="78" y1="155" x2="90" y2="154"/><line x1="106" y1="152" x2="118" y2="151"/>
+<line x1="420" y1="117" x2="432" y2="116"/><line x1="448" y1="114" x2="460" y2="113"/>
+<line x1="770" y1="79" x2="782" y2="78"/><line x1="798" y1="77" x2="810" y2="76"/><line x1="826" y1="74" x2="838" y2="73"/>
+</g>
+<text x="600" y="78" font-size="14" fill="#8fd3ff">real asteroid: one straight path</text>
+<g stroke="#ff5c8a" stroke-width="7" stroke-linecap="round" opacity=".9">
+<line x1="60" y1="60" x2="70" y2="66"/><line x1="440" y1="190" x2="450" y2="183"/>
+</g>
+<line x1="72" y1="68" x2="436" y2="188" stroke="#ff5c8a" stroke-width="1.5" stroke-dasharray="5 6"/>
+<text x="150" y="120" font-size="14" fill="#ff5c8a" transform="rotate(18 150 120)">chance link: streaks point the wrong way</text>
+</svg>
+<figcaption>Each blue dash is one streak in one exposure. A real asteroid lines up across visits hours apart, and every streak points along the path. Random leftovers can also line up by luck (pink), which is why the tests below matter.</figcaption>
+</figure>
+<figure>
+<img src="track.png" width="1647" height="207" alt="Nine image stamps across three filters and 5.4 hours, each showing the same short tilted streak in a circle.">
+<figcaption>Known asteroid 439905, found automatically in 9 exposures over 5.4 hours in 3 filters. Every streak has the same tilt, and the positions sit on a straight line to within 0.03 arcseconds (about a third of a pixel).</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band deep" id="tests">
+<div class="wrap">
+<h2>The tests, including the one that caught me</h2>
+<p class="read">A search that only reports what it finds can't be trusted. Every result needs three checks, and these are the habits that make work believable to professional astronomers.</p>
+<div class="steps">
+<div class="step"><b>Positive control</b>Does it find things we already know are there? Yes: 3 known asteroids came out as full tracks, down to magnitude 22.7.</div>
+<div class="step"><b>Null test</b>Scramble the data so nothing real can link, then count what still "links". That count is the chance rate.</div>
+<div class="step"><b>Prediction test</b>A real object must show up where its path says it will be in images it wasn't found in. Chance links point at empty sky.</div>
+</div>
+<div class="two">
+<div>
+<h3>Null test: real tracks vs chance</h3>
+<p class="dim">Tracks using each filter set, real data vs after spinning that set 90, 180 and 270 degrees so it can't match.</p>
+<div class="bars" id="nulls"></div>
+<p class="read">Chance alone makes 3 to 5 tracks per set, against 8 real ones. So some of the 9 unknown tracks are probably luck, and a few could be real.</p>
+</div>
+<div>
+<h3>Prediction test: the trap</h3>
+<figure style="margin-top:0">
+<img src="prediction.png" width="924" height="539" alt="Two image stamps. Left: a known asteroid's predicted spot, marked with a cross, with an arrow labelled false match pointing at a smear from a bright star nearby. Right: an unknown track's predicted spot, empty.">
+<figcaption>The cross is where each track predicts the object will be. At first the known asteroid seemed to pass: the code matched something inside the circle. Checking JPL's orbit showed the asteroid sits right on the cross, and what the code matched (arrow) is a smear from a bright star 2 arcseconds away.</figcaption>
+</figure>
+</div>
+</div>
+<div class="trap read">
+<p><b>What this taught us.</b> I had widened the circle because I thought real orbits curve that much. They don't: JPL agrees with the straight line to 0.1 arcseconds. With the circle set correctly, nothing passes, known or unknown, because the third filter set misses faint asteroids. So the prediction test has no working positive control yet. The 9 unknown tracks are <b>unconfirmed, not ruled out</b>. The Roman notes in the repo now say this. The rule we keep: <b>test the test</b>. Check that your control passes for the right reason, not just that it passes.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="methods">
+<div class="wrap">
+<h2>Methods with rules: where outsiders do find new things</h2>
+<p class="read">A defined discovery method has four parts: <b>public data</b>, a <b>published way to search</b> we can copy, <b>known examples</b> to test on, and a <b>place that credits finds</b> (the Minor Planet Center for asteroids, the Transient Name Server for exploding stars, journals and the NASA Exoplanet Archive for planets). Ranked by how well each fits us: free data, exhaustive code, Claude for the judging step, and a 2026 opening.</p>
+<div class="menu" id="menu"></div>
+</div>
+</section>
+
+<section class="band deep" id="lensing">
+<div class="wrap">
+<h2>Microlensing: you're right, it fits this approach</h2>
+<div class="two">
+<div class="read">
+<p>When a star drifts in front of a more distant star, its gravity acts like a lens and the background star brightens for a few weeks, then fades. That's the smooth hump. If the lens star has a planet, the planet adds a short blip on top: days for a Jupiter, hours for an Earth. The planet can sit far from its star, or float free with no star at all, where other methods can't see it.</p>
+<p>The catch: each event happens once and never repeats. So you need a telescope watching millions of stars nonstop, and code that checks every light curve for a blip. Roman's bulge survey will watch hundreds of millions of stars, imaging them every 15 minutes or so, in roughly 72 day seasons, and is expected to find more than a thousand planets. Its data goes public within about 48 hours, with no waiting period for insiders.</p>
+</div>
+<div class="read">
+<p><b>Proof that exhaustive searching pays:</b> the Korean KMTNet team ran a code search (AnomalyFinder) over data that experts had already checked by eye. It found 45 planets the eye searches had missed, about a third of all their planets from 2016 to 2022. Small planets were missed most.</p>
+<p><b>The honest hard part:</b> a blip can often be explained two or three ways (different planet masses and positions fit equally well), so claiming a planet means fitting models carefully and showing which ones survive. That's learnable, and the tools are free.</p>
+</div>
+</div>
+
+<h3>Try it: a real microlensing model</h3>
+<p class="read dim">Pick a planet, then move the background star's path. Left: the view on the sky, with the lens star (gold), its planet (pink dot), the ring where the lensing is strongest (dashed) and the small zone where the planet causes big blips (pink outline, zoomed in the box). That zone sits between the star and the planet, not on the planet. Right: what a telescope records.</p>
+<div class="ctl" role="group" aria-label="Planet">
+<button id="b-jupiter" data-q="jupiter" aria-pressed="false">Jupiter-like</button>
+<button id="b-neptune" data-q="neptune" aria-pressed="true">Neptune-like</button>
+<button id="b-earth" data-q="earth" aria-pressed="false">Earth-like</button>
+<label for="path">Where the background star passes</label>
+<input type="range" id="path" min="0" max="16" value="8" step="1">
+</div>
+<div class="lab">
+<div class="panel"><svg id="sky" role="img" aria-label="Lens star, planet, Einstein ring, caustic and the background star's path."></svg></div>
+<div class="panel"><svg id="lc" role="img" aria-label="Brightness over time: a smooth hump with a planet blip."></svg><svg id="zoom" role="img" aria-label="Zoom on the planet's blip."></svg></div>
+</div>
+<p class="dim" id="readout" style="margin-top:10px">Loading the model...</p>
+<p class="src">Model computed with MulensModel (binary lens with a finite-size source): planet-to-star mass ratio 0.001, 0.00005 and 0.00001, planet at 1.12 ring radii, closest approach 0.12. Time is in units of the event's length, typically about 20 days.</p>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="wrap">
+<h2>My recommendation: microlensing as the main thread</h2>
+<div class="two">
+<div class="read">
+<p>Microlensing gives one skill that pays off three times. Gaia's fourth data release came out this month: 5.5 years of brightness and position measurements for billions of stars across the whole sky. Nobody has finished combing it. The same event finder then works on public ground-based data, and on Roman in 2027.</p>
+<p>Gaia also has a second payoff. Gaia measures where a star is very precisely, so it can catch the lensed star's image shifting slightly. That shift gives the lens's mass, which is one of the few ways to weigh a lone black hole. And our Gaia folder already has a position-wobble fitter that passed its test against Gaia's own orbits (right).</p>
+</div>
+<figure style="margin-top:0">
+<img src="gaia_gate.png" width="1365" height="658" alt="Two scatter plots showing our fitted orbit periods and sizes falling on the line of perfect agreement with Gaia's published values.">
+<figcaption>Already built: our fitter, run blind on 21 stars with orbits Gaia published, gets the same period and orbit size from 61 to 1,388 days.</figcaption>
+</figure>
+</div>
+<div class="plan">
+<div><b>Now</b><span>Build a microlensing event finder on Gaia DR4 brightness data. Positive control: the 363 events found in the previous release (DR3). Null test: shuffled light curves. Then look for the position shift on the best events.</span></div>
+<div><b>Next</b><span>Planet-blip finder on public OGLE and KMTNet light curves, tested on published planets. Aim at the small planets that searches still miss.</span></div>
+<div><b>2027</b><span>Point it at Roman's bulge survey as each season arrives, with a pipeline that's already been tested.</span></div>
+<div><b>On the side</b><span>Vet Gaia DR4's new list of planet candidates (bigger than the whole NASA Exoplanet Archive list) with the fitter we already have, checking each against other datasets.</span></div>
+</div>
+<p class="read dim">The asteroid code stays in the repo, paused. Its open problem is written down: it misses faint asteroids in the third filter set.</p>
+</div>
+</section>
+
+<section class="band deep" id="sources">
+<div class="wrap read">
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://www.cosmos.esa.int/web/gaia/data-release-4">Gaia Data Release 4</a> (ESA): 5.5 years, about 2.8 billion sources, full time series</li>
+<li><a href="https://arxiv.org/pdf/2612.15775">Gaia DR4: the exoplanet candidate catalogue</a> and <a href="https://arxiv.org/pdf/2612.03385">transiting planet candidates</a></li>
+<li><a href="https://roman-docs.stsci.edu/roman-community-defined-surveys/galactic-bulge-time-domain-survey">Roman Galactic Bulge Time Domain Survey</a> (STScI) and <a href="https://conference.ipac.caltech.edu/roman2026/files/McEnery_Roman_overview.pdf">mission overview</a>: data policy and timing</li>
+<li><a href="https://arxiv.org/pdf/2401.04256">Systematic KMTNet Planetary Anomaly Search XI</a>: planets missed by eye</li>
+<li><a href="https://arxiv.org/pdf/2611.15883">Euclid DR1 strong lens catalogue</a>: 15,072 high-confidence lenses</li>
+<li><a href="https://rubinobservatory.org/for-scientists/data-products/alerts-and-brokers">Rubin alerts and brokers</a></li>
+<li>Code and results: <a href="https://github.com/ethan-adams/ethan-astro">github.com/ethan-adams/ethan-astro</a> (roman/ and gaia/ folders)</li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bars = (el, rows, max) => { document.getElementById(el).innerHTML = rows.map(([l, v, c, t]) =>
+  `<div class="bar"><span>${esc(l)}</span><i class="${c||''}" style="width:${(100*v/max).toFixed(1)}%"></i><em>${esc(t ?? v)}</em></div>`).join(''); };
+bars('pilot', [['Opus', 16, 'p', '16'], ['Sonnet', 12, '', '12'], ['Haiku', 10, '', '10']], 30);
+bars('pilotb', [['Bright', 100, '', '8 of 8'], ['Medium', 50, '', '5 of 10'], ['Faint', 25, 'p', '3 of 12']], 100);
+bars('nulls', [['F129 real', 8, '', '8'], ['F129 spun', 3, 'g', '3, 3, 3'], ['F158 real', 8, '', '8'], ['F158 spun', 4, 'g', '5, 4, 3']], 8);
+
+const methods = [
+ {n:'Microlensing', f:'Planets far from their stars, free-floating planets, lone black holes', d:'Gaia DR4 light curves and positions (out Dec 2026), public OGLE and KMTNet light curves, Roman bulge survey from 2027', p:'Code search found 45 planets that eye searches missed. Roman data public within about 48 hours.', c:'Papers; events go to community alert pages', s:95, top:1},
+ {n:'Gaia DR4 orbit wobbles', f:'Giant planets, brown dwarfs and dark companions found by the star\'s wobble', d:'Gaia DR4 position time series for billions of stars', p:'Gaia\'s own candidate list is bigger than the whole NASA Exoplanet Archive; most still need checking. Our fitter is built and tested.', c:'Papers, NASA Exoplanet Archive', s:85, top:1},
+ {n:'Cold brown dwarfs by motion', f:'Nearby failed stars too cold to see in visible light', d:'WISE infrared sky maps over 10+ years, plus Gaia motions', p:'Backyard Worlds volunteers found thousands of candidates, including some of the coldest known, by flipping between images.', c:'Papers', s:70},
+ {n:'Strong gravitational lenses', f:'Galaxies bent into arcs and rings by foreground galaxies', d:'Euclid DR1 (Nov 2026), Roman cluster images, Legacy Surveys', p:'The final step is people grading images, which Claude can do. But Euclid\'s team just published 15,072 and is ahead.', c:'Papers', s:55},
+ {n:'Transiting planets', f:'Planets crossing in front of their stars', d:'TESS light curves, Gaia DR4 transit candidates', p:'Planet Hunters TESS volunteers have found confirmed planets. Well searched; long-period single dips are what\'s left.', c:'TESS follow-up program, papers', s:50},
+ {n:'Asteroids', f:'New minor planets', d:'Roman, archival survey images', p:'Our code works on known ones. Rubin now sweeps the sky nightly, so the niche is Roman\'s faint infrared views.', c:'Minor Planet Center credits anyone', s:40},
+ {n:'Exploding and changing stars', f:'Supernovae and other flares', d:'Rubin alerts, about 7 million a night through public brokers', p:'Anyone can report, but finds need follow-up spectra and big teams move fast.', c:'Transient Name Server', s:25}
+];
+document.getElementById('menu').innerHTML = methods.map(m => `<div class="row${m.top?' top':''}">
+ <div><h3>${esc(m.n)}</h3><p>${esc(m.f)}</p></div>
+ <div><p><b>Data:</b> ${esc(m.d)}</p><p><b>Track record:</b> ${esc(m.p)}</p><p><b>Credit:</b> ${esc(m.c)}</p></div>
+ <div class="fit">Fit for us<i style="width:${m.s}%"></i>${m.s >= 80 ? 'strong' : m.s >= 50 ? 'medium' : 'weak'}</div></div>`).join('');
+
+let L = null, q = "neptune", k = 8;
+const NS = 'http://www.w3.org/2000/svg';
+const sky = document.getElementById('sky'), lc = document.getElementById('lc'), zoom = document.getElementById('zoom');
+const box = (svg, h) => { const w = svg.clientWidth || 500; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h); return w; };
+const poly = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+function drawSky() {
+  const w = box(sky, 360), h = 360, sc = Math.min(w / 3.2, h / 2.6), cx = w * 0.42, cy = h * 0.42;
+  const X = x => cx + x * sc, Y = y => cy - y * sc;
+  const [px, py] = L.caustics[q], pth = L.paths[k];
+  const plan = px.map((x, i) => [x, py[i]]).filter(p => p[0] > 0.1);
+  const mx = plan.reduce((a, p) => a + p[0], 0) / plan.length;
+  const hw = 0.07, ix = w - 150, iy = h - 150, is = 140 / (2 * hw);
+  const IX = x => ix + (x - mx + hw) * is, IY = y => iy + (hw - y) * is;
+  const dots = (pts, fx, fy) => pts.map(p => `M${fx(p[0]).toFixed(1)} ${fy(p[1]).toFixed(1)}h.1`).join('');
+  sky.innerHTML = `
+   <circle cx="${X(0)}" cy="${Y(0)}" r="${sc}" fill="none" stroke="#8fd3ff" stroke-dasharray="4 5" opacity=".7"/>
+   <line x1="${X(pth[0])}" y1="${Y(pth[1])}" x2="${X(pth[2])}" y2="${Y(pth[3])}" stroke="#f3f7fb" stroke-width="1.5" marker-end="url(#sa)"/>
+   <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f3f7fb"/></marker>
+   <clipPath id="ic"><rect x="${ix}" y="${iy}" width="140" height="140"/></clipPath></defs>
+   <circle cx="${X(0)}" cy="${Y(0)}" r="9" fill="#ffd166"/>
+   <circle cx="${X(L.s)}" cy="${Y(0)}" r="${q === 'jupiter' ? 5 : q === 'neptune' ? 4 : 3}" fill="#ff5c8a"/>
+   <path d="${dots(px.map((x, i) => [x, py[i]]), X, Y)}" stroke="#ff5c8a" stroke-width="2.5" stroke-linecap="round"/>
+   <rect x="${X(mx - hw)}" y="${Y(hw)}" width="${2 * hw * sc}" height="${2 * hw * sc}" fill="none" stroke="#a9bdd0"/>
+   <rect x="${ix}" y="${iy}" width="140" height="140" fill="#0a2540" stroke="#a9bdd0"/>
+   <g clip-path="url(#ic)"><path d="${dots(plan, IX, IY)}" stroke="#ff5c8a" stroke-width="2.5" stroke-linecap="round"/>
+   <line x1="${IX(pth[0])}" y1="${IY(pth[1])}" x2="${IX(pth[2])}" y2="${IY(pth[3])}" stroke="#f3f7fb" stroke-width="1.5"/></g>
+   <text x="${ix + 140}" y="${iy - 6}" font-size="13" fill="#a9bdd0" text-anchor="end">zoom: the planet's blip zone</text>
+   <text x="${X(0) - 14}" y="${Y(0) + 26}" font-size="13" fill="#ffd166">lens star</text>
+   <text x="${X(L.s) + 8}" y="${Y(0) - 8}" font-size="13" fill="#ff5c8a">planet</text>
+   <text x="${X(pth[0]) < w / 2 ? X(pth[0]) + 6 : X(pth[0]) - 6}" y="${Y(pth[1]) - 8}" font-size="13" fill="#f3f7fb" text-anchor="${X(pth[0]) < w / 2 ? 'start' : 'end'}">background star's path</text>`;
+}
+function curve(svg, h, i0, i1, title) {
+  const w = box(svg, h), t = L.t, A = L.curves[q][k], S = L.single;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = i0; i <= i1; i++) { lo = Math.min(lo, A[i], S[i]); hi = Math.max(hi, A[i], S[i]); }
+  const pad = (hi - lo) * 0.08 || 0.1; lo -= pad; hi += pad;
+  const l = 46, r = 12, tp = 26, b = 28;
+  const X = x => l + (x - t[i0]) / (t[i1] - t[i0]) * (w - l - r), Y = y => tp + (hi - y) / (hi - lo) * (h - tp - b);
+  const seg = arr => poly(arr.slice(i0, i1 + 1).map((y, j) => [X(t[i0 + j]), Y(y)]));
+  svg.innerHTML = `<text x="${l}" y="16" font-size="14" fill="#f3f7fb">${title}</text>
+   <line x1="${l}" y1="${h - b}" x2="${w - r}" y2="${h - b}" stroke="#22436a"/>
+   <text x="${w - r}" y="${h - 8}" font-size="13" fill="#a9bdd0" text-anchor="end">time</text>
+   <text x="${l - 6}" y="${Y(hi - pad) + 4}" font-size="13" fill="#a9bdd0" text-anchor="end">${(hi - pad).toFixed(hi > 10 ? 0 : 1)}x</text>
+   <text x="${l - 6}" y="${Y(lo + pad) + 4}" font-size="13" fill="#a9bdd0" text-anchor="end">${(lo + pad).toFixed(1)}x</text>
+   <path d="${seg(S)}" fill="none" stroke="#a9bdd0" stroke-dasharray="5 5" stroke-width="1.5"/>
+   <path d="${seg(A)}" fill="none" stroke="#ff5c8a" stroke-width="2.2"/>`;
+}
+function draw() {
+  if (!L) return;
+  drawSky();
+  const A = L.curves[q][k], S = L.single;
+  let im = 0, dm = 0;
+  A.forEach((a, i) => { const d = Math.abs(a / S[i] - 1); if (d > dm) { dm = d; im = i; } });
+  const hw = q === 'jupiter' ? 0.08 : q === 'neptune' ? 0.03 : 0.015, T = L.t;
+  let i0 = im, i1 = im;
+  while (i0 > 0 && T[i0] > T[im] - hw) i0--;
+  while (i1 < T.length - 1 && T[i1] < T[im] + hw) i1++;
+  curve(lc, 220, 0, A.length - 1, 'Brightness: with planet (pink), without (dashed)');
+  curve(zoom, 170, i0, i1, 'Zoom on the biggest planet signal');
+  const pct = Math.round(dm * 100);
+  document.getElementById('readout').textContent = pct >= 2
+    ? `The planet changes the brightness by up to ${pct}% for a short stretch. A search has to catch that blip in one pass, since the event never repeats.`
+    : `Here the path misses the planet's zone: the change is under ${Math.max(pct, 1)}%, too small to notice. Most events look like this, which is why so many stars must be watched.`;
+}
+for (const b of document.querySelectorAll('.ctl button')) b.addEventListener('click', () => {
+  q = b.dataset.q; for (const o of document.querySelectorAll('.ctl button')) o.setAttribute('aria-pressed', o === b); draw();
+});
+document.getElementById('path').addEventListener('input', e => { k = +e.target.value; draw(); });
+const ro = new ResizeObserver(draw); ro.observe(lc);
+fetch('lens.json').then(r => r.json()).then(d => { L = d; draw(); }).catch(() => { document.getElementById('readout').textContent = 'The model data did not load.'; });
+}
+</script>
+</body>
+</html>

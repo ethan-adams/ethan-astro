@@ -24,7 +24,7 @@ for a in d["arcs"]:
             if not movers.covered(paths, np.array([[px, py]]))[0]:
                 continue
             dt_h = abs(e["t"] - tm) * 24
-            tol = 0.5 + 0.6 * dt_h  # 0.5" plus 0.6" per hour: real orbits curve (403861 is 2" off a line after 4 h)
+            tol = 0.5 + 0.1 * dt_h  # JPL agrees with a straight line to 0.1" over 2.4 h for 403861
             x, y = movers.tangent(e["ra"], e["dec"], ra0, dec0)
             sep = np.hypot(x - px, y - py)
             j = int(np.argmin(sep))

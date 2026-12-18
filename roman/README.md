@@ -85,11 +85,18 @@ a visit need every detection trailed along the motion; tracks are then linked ac
 
 Result: 3 known asteroids recovered as multi-hour arcs (439905 fits a straight path to 0.03
 arcsec over 5.4 hours), plus 9 arcs that match nothing known. A null test (rotating one set so
-no real object can link) makes 3 to 5 chance arcs, so the 9 needed a harder test: predict each
-into the filter set it did not use. The known asteroid 403861 shows up where predicted, trailed
-the right way. **All 9 unknown arcs fail**: they predict empty sky. No new asteroid claimed.
-What limits recovery now: most known asteroids fell on only one or two exposures, and a
-known V = 21 asteroid was missed in one set, so completeness needs work before scaling up.
+no real object can link) makes 3 to 5 chance arcs per set, so most of the 9 are likely chance.
+
+The harder test, predicting each arc into the filter set it did not use, has **no working
+positive control yet**. A first pass seemed to confirm known asteroid 403861, but checking
+against JPL showed the match was a smear from a bright star 2 arcsec away; JPL puts the
+asteroid on the straight-line prediction (within 0.1 arcsec), where nothing was detected.
+With the tolerance tightened, no arc, known or unknown, is found in a third set. So the 9
+unknown arcs are unconfirmed, not ruled out, and no new asteroid is claimed. Search paused
+2026-12-18 to look at other discovery methods; the open problem is detection completeness
+in the third set (403861 and 135786 should have been seen there and were not).
+
+![prediction test](figures/asteroid_prediction_test.png)
 
 ## Run it
 
