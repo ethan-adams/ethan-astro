@@ -111,12 +111,14 @@ def cheap(feat: pd.DataFrame, c=CHEAP) -> pd.Series:
     return (feat.frac_in >= c["min_frac_in"]) & (feat.n_up_main >= c["min_up_main"]) & (feat.n_out <= c["max_out"])
 
 
-# Final cut on the fit: closest approach not pinned at zero, length 5 to 1000 days, sampled on both rise and fall, much better than a
-# flat line (delta chi2 > 1000), a decent fit, at least 0.1 mag of brightening, and confirmed in BP or RP
-# (microlensing brightens every colour together). Limits on the blend fraction were tried
-# and dropped: weak real events fit with the same odd blending as junk, so signal strength,
-# not blending, separates them (pilot: 16 known events kept, 4 unknown, in 40 files).
-FINAL = dict(max_tE=1000.0, min_fs=-np.inf, max_fs=np.inf, max_u0=np.inf, min_tE=5.0, min_rise=1, min_fall=1, min_dchi2=1000.0, max_chi2_dof=3.0, min_amp_mag=0.1, min_dchi2_xp=9.0)
+# Final cut on the fit: length 5 to 1000 days, much better than a flat line (delta chi2
+# over 1000), a decent fit, at least 0.1 mag of brightening, and confirmed in BP or RP
+# (microlensing brightens every colour together). Tried and dropped: limits on the blend
+# fraction (weak real events fit with the same odd blending as junk, so signal strength,
+# not blending, separates them) and points required on both rise and fall (Gaia's sparse
+# sampling often catches one side only). Chosen on the tune half and the 40-file pilot:
+# 44% of tune-half official events kept, 6 unknown survivors in the pilot. Test half: 40%.
+FINAL = dict(max_tE=1000.0, min_fs=-np.inf, max_fs=np.inf, max_u0=np.inf, min_tE=5.0, min_rise=0, min_fall=0, min_dchi2=1000.0, max_chi2_dof=3.0, min_amp_mag=0.1, min_dchi2_xp=9.0)
 
 
 def amplitude_mag(u0, fs):
@@ -132,7 +134,7 @@ def final(c: pd.DataFrame, f=FINAL) -> pd.Series:
     with np.errstate(invalid="ignore", divide="ignore"):
         amp = amplitude_mag(c.u0.to_numpy(float), c.fs_g.to_numpy(float))
     physical = ((c.tE < f["max_tE"]) & (c.fs_g >= f["min_fs"]) & (c.fs_g <= f["max_fs"]) & (c.u0 <= f["max_u0"])
-                & (c.u0 > 1e-3))
+                & (c.u0 > 0))
     return (cheap(c) & physical & (c.tE > f["min_tE"]) & (c.cov_rise >= f["min_rise"]) & (c.cov_fall >= f["min_fall"])
             & (c.dchi2 > f["min_dchi2"]) & (c.chi2_dof < f["max_chi2_dof"]) & (amp >= f["min_amp_mag"])
             & ((c.dchi2_bp > f["min_dchi2_xp"]) | (c.dchi2_rp > f["min_dchi2_xp"])))

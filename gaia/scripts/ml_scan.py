@@ -97,7 +97,9 @@ def process(rel: str) -> str:
             fits.append(fit_one(lcs[lcs.source_id == row.source_id], row))
         sel = pd.concat([sel.reset_index(drop=True), pd.DataFrame(fits)], axis=1)
         sel["file"] = rel
-        lcs.to_parquet(OUT / f"{s}.lc.parquet")
+        # keep light curves only for stars with a real signal, to bound disk use (~0.3 MB/file otherwise)
+        strong = sel.source_id[sel.get("dchi2", pd.Series(dtype=float)).fillna(0) > 300].to_numpy() if len(sel) else []
+        lcs[lcs.source_id.isin(strong)].to_parquet(OUT / f"{s}.lc.parquet")
         sel.to_parquet(OUT / f"{s}.cand.parquet")
         n_star, n20 = len(feat), int((feat.n >= mlsearch.MIN_POINTS).sum())
     finally:
