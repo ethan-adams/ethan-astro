@@ -91,7 +91,7 @@ def process(rel: str) -> str:
         feat = mlsearch.features(a["source_id"].astype(np.int64), a["g_obs_time"].astype(float),
                                  a["g_flux"].astype(float), a["g_flux_error"].astype(float))
         first = feat[mlsearch.select(feat)].copy()
-        first.to_parquet(OUT / f"{s}.first.parquet")  # every first-pass survivor, features only
+        first.to_parquet(OUT / f"{s}.first.parquet", compression="zstd")  # every first-pass survivor, features only
         sel = first[mlsearch.cheap(first)].copy()
         keep = np.isin(a["source_id"], sel.source_id.to_numpy())
         lcs = pd.DataFrame({c: a[c][keep] for c in LC_COLS})
@@ -101,9 +101,9 @@ def process(rel: str) -> str:
         sel = pd.concat([sel.reset_index(drop=True), pd.DataFrame(fits)], axis=1)
         sel["file"] = rel
         # keep light curves only for stars with a real signal, to bound disk use (~0.3 MB/file otherwise)
-        strong = sel.source_id[sel.get("dchi2", pd.Series(dtype=float)).fillna(0) > 300].to_numpy() if len(sel) else []
-        lcs[lcs.source_id.isin(strong)].to_parquet(OUT / f"{s}.lc.parquet")
-        sel.to_parquet(OUT / f"{s}.cand.parquet")
+        strong = sel.source_id[sel.get("dchi2", pd.Series(dtype=float)).fillna(0) > 1000].to_numpy() if len(sel) else []
+        lcs[lcs.source_id.isin(strong)].to_parquet(OUT / f"{s}.lc.parquet", compression="zstd")
+        sel.to_parquet(OUT / f"{s}.cand.parquet", compression="zstd")
         n_star, n20 = len(feat), int((feat.n >= mlsearch.MIN_POINTS).sum())
     finally:
         tmp.unlink(missing_ok=True)
