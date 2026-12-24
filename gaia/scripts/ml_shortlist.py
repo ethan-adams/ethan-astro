@@ -21,6 +21,7 @@ VARIABLE_VSX = re.compile(r"VSX: (L|RS|GCAS|YSO|FUOR|RR\w*|E\w*|ROT|RVB|M|SR\w*|
 MIN_YSO_PROB = 0.5
 COLOUR_RANGE = (0.5, 2.0)   # g/r brightening ratio; lensing is achromatic, blending stretches it a little
 COLOUR_MIN_SIG = 3.0
+DR4_START, EDGE_DAYS = 56860.0, 60.0  # a peak this close to the first Gaia data has no visible rise
 XP_MIN_G_LIFT, XP_MAX_RATIO = 0.2, 0.2  # Gaia-only colour test: G lifted but BP and RP flat. Costs 16% of
                                         # Gaia's own events with G lift > 0.2; removed the whole late-2017 bulge artifact cluster
 
@@ -73,6 +74,8 @@ def main():
             why = "dropped: needs unphysical blending"
         elif pd.notna(r.g_over_r) and min(r.sig_g, r.sig_r) >= COLOUR_MIN_SIG and not COLOUR_RANGE[0] <= r.g_over_r <= COLOUR_RANGE[1]:
             why = f"dropped: chromatic in ZTF (g/r {r.g_over_r:.2f})"
+        elif r.n_confirm >= 1 and r.t0_mjd < DR4_START + EDGE_DAYS:
+            why = "B: confirmed elsewhere, but peak at the start of Gaia data (rise unseen)"
         elif r.n_confirm >= 1:
             why = "A: confirmed by " + " and ".join(s for s, v in (("ZTF", r.ztf), ("ASAS-SN", r.asassn)) if v == "confirms")
         else:
