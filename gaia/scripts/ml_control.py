@@ -30,12 +30,18 @@ for file, grp in c.groupby("file"):
     for r in grp.itertuples(index=False):
         mt, mf = g[r.source_id]
         fm = np.median(mf)
-        lift = lambda t, f: np.median(f[np.abs(t - r.t0) < max(r.tE, 10)]) / np.median(f[np.abs(t - r.t0) >= max(r.tE, 10)]) - 1
+        # event epochs = the dates where the candidate itself is lifted (> 3 robust sigma), +-1.5 d;
+        # the fitted t0 can sit in a data gap, so a window around t0 can be empty
+        mad = 1.4826 * np.median(np.abs(mf - fm))
+        up = mt[mf > fm + 3 * mad]
+        if len(up) == 0: up = mt[np.abs(mt - r.t0) < max(r.tE, 10)]
+        inwin = lambda t: np.min(np.abs(t[:, None] - up[None, :]), axis=1) < 1.5 if len(up) else np.zeros(len(t), bool)
+        lift = lambda t, f: np.median(f[inwin(t)]) / np.median(f[~inwin(t)]) - 1
         near = sids[np.argsort(np.abs(sids - np.int64(r.source_id)))[1:600]]
         lifts = []
         for s_ in near:
             t, f = g[s_]
-            w = np.abs(t - r.t0) < max(r.tE, 10)
+            w = inwin(t)
             if len(f) < 30 or not (0.5 < np.median(f) / fm < 2) or w.sum() < 3 or (~w).sum() < 10: continue
             lifts.append(lift(t, f))
         own = lift(mt, mf); lifts = np.array(lifts)

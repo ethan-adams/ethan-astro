@@ -14,4 +14,7 @@ $P gaia/scripts/ml_combine.py > data/ml_combine.txt
 $P -c "import pandas as pd; m=pd.read_parquet('data/ext/combined_survivors.parquet'); m[~m.out].to_parquet('data/ml_left.parquet')"
 $P gaia/scripts/ml_physical.py data/ml_left.parquet data/ext/physical_survivors.parquet > /dev/null
 $P gaia/scripts/ml_colour.py > data/ml_colour.txt
+$P gaia/scripts/ml_xpcolour.py data/ml_survivors.csv data/ext/xpcolour_survivors.parquet > /dev/null
+$P gaia/scripts/ext_ogle.py data/ml_survivors.csv data/ext/ogle_survivors.parquet > data/ml_ogle.txt
+$P gaia/scripts/ml_shortlist.py > data/ml_shortlist.txt
 echo done
