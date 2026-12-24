@@ -43,6 +43,10 @@ def context(ids):
         cl = cl.sort_values("classifier_best_class_prob").drop_duplicates("source_id", keep="last")
         out = out.merge(cl[["source_id", "classifier_name", "classifier_best_class_name", "classifier_best_class_prob"]],
                         on="source_id", how="left")
+    # Gaia's stellar parameters: hot stars and emission-line stars (Be stars mimic gentle lensing bumps)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from ml_apcheck import ap
+    out = out.merge(ap(ids), on="source_id", how="left")
     return out
 
 

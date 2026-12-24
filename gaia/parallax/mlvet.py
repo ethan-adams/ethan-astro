@@ -49,5 +49,16 @@ VETO_TABLES = ["in_qso_candidates", "in_galaxy_candidates", "in_vari_agn", "in_v
 VETO_CLASSES = {"AGN", "BLAZAR", "CV", "GALAXY", "SN", "BE|GCAS", "YSO", "LPV"}
 
 
+# Hot-star veto: Be stars (hot, with gas discs) make slow one-off bumps that pass every photometric
+# test; LAMOST showed one survivor is a Be star. Only 2.7% of Gaia's own events are hotter than
+# 10,000 K (GSP-Phot), against 52% of survivors in the first 7% of the scan.
+MAX_TEFF = 10000.0
+
+
 def veto(c):
-    return c[VETO_TABLES].any(axis=1) | c.classifier_best_class_name.isin(VETO_CLASSES)
+    v = c[VETO_TABLES].any(axis=1) | c.classifier_best_class_name.isin(VETO_CLASSES)
+    if "teff_gspphot" in c:
+        v |= c.teff_gspphot.fillna(0) > MAX_TEFF
+    if "classlabel_espels" in c:
+        v |= c.classlabel_espels.fillna("").astype(str).str.strip().ne("")
+    return v
