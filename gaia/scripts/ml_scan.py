@@ -73,9 +73,12 @@ def process(rel: str) -> str:
         try:
             with requests.get(BASE + rel, stream=True, timeout=120) as r:
                 r.raise_for_status()
+                t_att = time.time()
                 with open(tmp, "wb") as fh:
                     for chunk in r.iter_content(1 << 22):
                         fh.write(chunk)
+                        if time.time() - t_att > 240:  # stalled trickle: give up and retry
+                            raise TimeoutError("download over 240 s")
             break
         except Exception as ex:
             time.sleep(5 * 2 ** attempt)
