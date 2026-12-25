@@ -39,14 +39,23 @@ def _key(*parts: str) -> str:
     return hashlib.sha1("|".join(parts).encode()).hexdigest()[:16]
 
 
-def _tap_post(adql: str, fmt: str, timeout: int) -> bytes:
-    r = requests.post(
-        f"{TAP}/sync",
-        data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": fmt, "QUERY": adql},
-        timeout=timeout,
-    )
-    r.raise_for_status()
-    return r.content
+def _tap_post(adql: str, fmt: str, timeout: int, retries: int = 8) -> bytes:
+    """POST a sync query. The archive often answers 502/503/504 for a while: back off and retry."""
+    import time
+    for attempt in range(retries):
+        try:
+            r = requests.post(
+                f"{TAP}/sync",
+                data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": fmt, "QUERY": adql},
+                timeout=timeout,
+            )
+        except (requests.ConnectionError, requests.Timeout):
+            if attempt == retries - 1: raise
+            time.sleep(min(30 * (attempt + 1), 180)); continue
+        if r.status_code in (502, 503, 504) and attempt < retries - 1:
+            time.sleep(min(30 * (attempt + 1), 180)); continue
+        r.raise_for_status()
+        return r.content
 
 
 def _parse_tap(blob: bytes) -> pd.DataFrame:
