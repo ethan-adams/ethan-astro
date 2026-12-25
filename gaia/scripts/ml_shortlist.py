@@ -21,6 +21,8 @@ VARIABLE_VSX = re.compile(r"VSX: (L|RS|GCAS|YSO|FUOR|RR\w*|E\w*|ROT|RVB|M|SR\w*|
 MIN_YSO_PROB = 0.5
 COLOUR_RANGE = (0.5, 2.0)   # g/r brightening ratio; lensing is achromatic, blending stretches it a little
 COLOUR_MIN_SIG = 3.0
+ART_WINDOW, ART_MAX_RATIO = (57980.0, 58050.0), 0.5  # late-2017 bulge G-band artifact epoch: stricter colour test there
+                                                      # (removes 13 candidates, costs 4 of Gaia's 36 events in that window)
 DR4_START, EDGE_DAYS = 56860.0, 60.0  # a peak this close to the first Gaia data has no visible rise
 XP_MIN_G_LIFT, XP_MAX_RATIO = 0.2, 0.2  # Gaia-only colour test: G lifted but BP and RP flat. Costs 16% of
                                         # Gaia's own events with G lift > 0.2; removed the whole late-2017 bulge artifact cluster
@@ -42,6 +44,9 @@ def main():
     co = pd.read_parquet(E / "colour_survivors.parquet")[["source_id", "g_over_r", "sig_g", "sig_r"]]
     xp = pd.read_parquet(E / "xpcolour_survivors.parquet")[["source_id", "G", "bp_g", "rp_g"]].rename(columns={"G": "g_lift"})
     og = pd.read_parquet(E / "ogle_survivors.parquet")[["source_id", "ogle"]]
+    km = pd.read_parquet(E / "kmtnet_survivors.parquet")[["source_id", "kmt", "kmt_dt0"]]
+    km.loc[km.kmt_dt0.abs() > 60, "kmt"] = ""  # same star, different time: not this event
+    og = og.merge(km[["source_id", "kmt"]], on="source_id", how="left")
     t = m.merge(xp, on="source_id", how="left").merge(og, on="source_id", how="left").merge(cat, on="source_id", how="left").merge(ph, on="source_id", how="left").merge(co, on="source_id", how="left")
 
     pos, sep = paper_positions()
@@ -58,8 +63,9 @@ def main():
         why = ""
         if r.out:
             why = "dropped: " + ("catalogue impostor" if r.catalog == "impostor" else "another survey contradicts")
-        elif pd.notna(r.gaiadr3_ml) or "icrolens" in str(r.known_ml) or "icrolens" in str(r.vsx_type) or "icrolens" in str(r.reason) or r.paper or isinstance(r.ogle, str) and r.ogle:
-            why = "known: " + (r.paper or (r.ogle if isinstance(r.ogle, str) and r.ogle else "") or "Gaia DR3 or VSX microlensing")
+        elif pd.notna(r.gaiadr3_ml) or "icrolens" in str(r.known_ml) or "icrolens" in str(r.vsx_type) or "icrolens" in str(r.reason) or r.paper or isinstance(r.ogle, str) and r.ogle or isinstance(r.kmt, str) and r.kmt:
+            why = "known: " + (r.paper or (r.ogle if isinstance(r.ogle, str) and r.ogle else "") or (r.kmt if isinstance(r.kmt, str) and r.kmt else "")
+                               or "Gaia DR3 or VSX microlensing")
         elif isinstance(r.alert, str) and r.alert or isinstance(r.gsa_name, str) and r.gsa_name:
             why = f"alerted: {r.gsa_name or r.alert}"
         elif VARIABLE_VSX.search(str(r.reason)):
@@ -70,6 +76,9 @@ def main():
             why = "dropped: mid-IR excess or AGN colours"
         elif r.g_lift > XP_MIN_G_LIFT and max(r.bp_g, r.rp_g) < XP_MAX_RATIO:
             why = f"dropped: G-only brightening, BP and RP flat (ratio {max(r.bp_g, r.rp_g):.2f})"
+        elif (abs((r.l + 180) % 360 - 180) < 20 and abs(r.b) < 12 and ART_WINDOW[0] < r.t0_mjd < ART_WINDOW[1]
+              and r.g_lift > XP_MIN_G_LIFT and max(r.bp_g, r.rp_g) < ART_MAX_RATIO):
+            why = f"dropped: late-2017 bulge artifact epoch, weak colour (ratio {max(r.bp_g, r.rp_g):.2f})"
         elif r.phys_ok is False or r.phys_ok == False:  # noqa: E712 (NaN means untested)
             why = "dropped: needs unphysical blending"
         elif pd.notna(r.g_over_r) and min(r.sig_g, r.sig_r) >= COLOUR_MIN_SIG and not COLOUR_RANGE[0] <= r.g_over_r <= COLOUR_RANGE[1]:
@@ -86,7 +95,7 @@ def main():
     order = {"A": 0, "B": 1, "alerted": 2, "known": 3, "dropped": 4}
     t = t.sort_values(["bucket", "dchi2"], key=lambda s: s.map(order) if s.name == "bucket" else -s)
     cols = ["source_id", "bucket", "verdict", "ra", "dec", "l", "b", "phot_g_mean_mag", "bp_rp", "t0_mjd", "tE", "u0", "fs_g",
-            "tE_phys", "u0_phys", "dchi2", "n_days", "ztf", "asassn", "g_over_r", "g_lift", "bp_g", "rp_g", "ogle", "catalog", "reason"]
+            "tE_phys", "u0_phys", "dchi2", "n_days", "ztf", "asassn", "g_over_r", "g_lift", "bp_g", "rp_g", "ogle", "kmt", "catalog", "reason"]
     t[cols].to_csv(D / "ml_shortlist.csv", index=False)
     print(t.bucket.value_counts().reindex(order.keys()).fillna(0).astype(int).to_string())
     print(t.verdict.str.replace(r"\(.*", "", regex=True).value_counts().to_string())

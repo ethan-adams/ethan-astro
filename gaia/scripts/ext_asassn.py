@@ -81,10 +81,13 @@ def _get(url: str, path: Path, kind: str, offline: bool, params=None) -> tuple[i
             _quota["hit"] = True
             print("ASAS-SN daily allowance reached; remaining stars use cached data only", flush=True)
             return -1, None
-        if r.status_code in (429, 503) and attempt < 3:
+        if r.status_code in (429, 500, 502, 503, 504) and attempt < 3:
             time.sleep(min(float(r.headers.get("Retry-After", 30) or 30), 120) * (attempt + 1))
             continue
         break
+    if r.status_code >= 500:  # server trouble after retries: leave uncached (star reads as no_data), retry next run
+        print(f"ASAS-SN HTTP {r.status_code}, skipping {url}", flush=True)
+        return -1, None
     if r.status_code not in (200, 404):
         raise RuntimeError(f"HTTP {r.status_code} for {url}: {r.text[:200]}")
     path.parent.mkdir(parents=True, exist_ok=True)
