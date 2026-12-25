@@ -28,6 +28,12 @@ XP_MIN_G_LIFT, XP_MAX_RATIO = 0.2, 0.2  # Gaia-only colour test: G lifted but BP
                                         # Gaia's own events with G lift > 0.2; removed the whole late-2017 bulge artifact cluster
 
 
+# SIMBAD object types that brighten on their own: young stars, emission-line stars, eruptive and
+# cataclysmic variables, novae, pulsators, eclipsing binaries, galaxies. "*" (plain star) is fine.
+SIMBAD_MAX_SEP = 1.5
+SIMBAD_IMPOSTOR = __import__("re").compile(r"^(Y\*O|Y\*\?|TT\*|TT\?|Or\*|Em\*|Be\*|Be\?|Ae\*|CV\*|CV\?|No\*|No\?|EB\*|RR\*|LP\*|LP\?|Mi\*|RV\*|AB\?|V\*|Ce\*|dS\*|Ir\*|Er\*|G|AGN|QSO|Sy1|Sy2|Bla|SN\*|SN\?)$")
+
+
 def paper_positions():
     """(label, ra, dec) for events in the ZTF microlensing papers, via the same parser the matcher uses."""
     sys.argv = ["x", str(E / "papers"), "/dev/null"]
@@ -44,10 +50,12 @@ def main():
     co = pd.read_parquet(E / "colour_survivors.parquet")[["source_id", "g_over_r", "sig_g", "sig_r"]]
     xp = pd.read_parquet(E / "xpcolour_survivors.parquet")[["source_id", "G", "bp_g", "rp_g"]].rename(columns={"G": "g_lift"})
     og = pd.read_parquet(E / "ogle_survivors.parquet")[["source_id", "ogle"]]
+    sb = pd.read_parquet(E / "simbad_survivors.parquet")[["source_id", "simbad_id", "simbad_otype", "simbad_sep"]]
+    sb.loc[sb.simbad_sep > SIMBAD_MAX_SEP, ["simbad_id", "simbad_otype"]] = ""  # too far to be the same star
     km = pd.read_parquet(E / "kmtnet_survivors.parquet")[["source_id", "kmt", "kmt_dt0"]]
     km.loc[km.kmt_dt0.abs() > 60, "kmt"] = ""  # same star, different time: not this event
     og = og.merge(km[["source_id", "kmt"]], on="source_id", how="left")
-    t = m.merge(xp, on="source_id", how="left").merge(og, on="source_id", how="left").merge(cat, on="source_id", how="left").merge(ph, on="source_id", how="left").merge(co, on="source_id", how="left")
+    t = m.merge(xp, on="source_id", how="left").merge(og, on="source_id", how="left").merge(cat, on="source_id", how="left").merge(ph, on="source_id", how="left").merge(co, on="source_id", how="left").merge(sb, on="source_id", how="left")
 
     pos, sep = paper_positions()
     t["paper"] = [next((k for k, a, b in pos if sep(r.ra, r.dec, a, b) < 10), "") for r in t.itertuples()]
@@ -66,6 +74,10 @@ def main():
         elif pd.notna(r.gaiadr3_ml) or "icrolens" in str(r.known_ml) or "icrolens" in str(r.vsx_type) or "icrolens" in str(r.reason) or r.paper or isinstance(r.ogle, str) and r.ogle or isinstance(r.kmt, str) and r.kmt:
             why = "known: " + (r.paper or (r.ogle if isinstance(r.ogle, str) and r.ogle else "") or (r.kmt if isinstance(r.kmt, str) and r.kmt else "")
                                or "Gaia DR3 or VSX microlensing")
+        elif r.simbad_otype == "Lev":
+            why = f"known: {r.simbad_id} (SIMBAD microlensing event)"
+        elif isinstance(r.simbad_otype, str) and SIMBAD_IMPOSTOR.match(r.simbad_otype):
+            why = f"dropped: SIMBAD {r.simbad_otype} ({r.simbad_id})"
         elif isinstance(r.alert, str) and r.alert or isinstance(r.gsa_name, str) and r.gsa_name:
             why = f"alerted: {r.gsa_name or r.alert}"
         elif VARIABLE_VSX.search(str(r.reason)):
