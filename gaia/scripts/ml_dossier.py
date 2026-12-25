@@ -37,7 +37,9 @@ def main():
     t = pd.read_csv(src)
     if "bucket" in t: t = t[t.bucket.isin(["A", "alerted"])]
     d = t.merge(fetch([int(x) for x in t.source_id]), on="source_id", how="left")
-    good_plx = d.parallax_over_error > 5
+    # A faint star's parallax can be spurious (4294222037608168320: 6.5 sigma, excess noise 0.70 mas, but its
+    # PS1 colours say K dwarf at 3-5 kpc, not 0.5 kpc). Trust it at S/N > 10, or S/N > 5 with excess noise < 0.5 mas.
+    good_plx = (d.parallax_over_error > 10) | ((d.parallax_over_error > 5) & (d.astrometric_excess_noise < 0.5))
     d["d_src_kpc"] = np.where(good_plx, 1.0 / d.parallax, d.distance_gspphot / PC_PER_KPC)
     d["d_src_from"] = np.where(good_plx, "parallax", np.where(d.distance_gspphot.notna(), "gspphot", ""))
     rad = d.radius_flame.fillna(d.radius_gspphot)

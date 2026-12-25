@@ -41,6 +41,26 @@ Table: `gaia/results/ml_shortlist_all.csv`. Figure of the ten strongest:
 `gaia/figures/microlensing_shortlist_v1.png`. Rerun everything after a scan with
 `sh gaia/scripts/ml_pipeline.sh`.
 
+### What are the lenses?
+
+For the 47 tier A events plus the 16 alerted ones (`gaia/results/ml_*_candidates.parquet`):
+
+- Source stars: Gaia DR4 parallax, temperature, radius and distance (`ml_dossier.py`). A faint star's
+  parallax is trusted only at S/N > 10, or S/N > 5 with low excess noise; one 6.5 sigma parallax
+  turned out to contradict the star's Pan-STARRS colours.
+- Einstein angle theta_E from the centroid shift in DR4 epoch astrometry (`ml_astrolens.py`), with a
+  per-star null, injection, and blend dilution. Gate on 15 of Gaia's own events: all detected, 12
+  within 2 sigma, ours about 25% high (corrected for). Eight candidates show the shift.
+- Microlens parallax pi_E from Gaia + ZTF + ASAS-SN (`ml_piefit.py`), gated against each star's own
+  correlated noise (residuals shifted in time) and an injected signal. Four pass all tests.
+- A Milky Way model turns these into lens mass, distance and type (`ml_galmodel.py`). Expected
+  across the 63: about 46 stars, 10 white dwarfs, 5 brown dwarfs, 1 neutron star, 0.6 black holes.
+  No single lens is a strong black hole case; the astrometric limits rule out nearby heavy lenses.
+- Follow-up: three lenses should sit 160 to 190 mas from their source stars by 2027
+  (`gaia/results/ml_followup_resolvable.csv`), resolvable with adaptive optics, HST or JWST.
+
+Figure: `gaia/figures/microlensing_lens_types_v1.png`.
+
 ## Setup
 
     uv sync
