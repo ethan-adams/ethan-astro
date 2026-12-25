@@ -303,11 +303,15 @@ def verdict(res, per, peak):
 
 # ---------------------------------------------------------------- figure
 
+FIG_MAX = 120
+
+
 def figure(c: pd.DataFrame, r: pd.DataFrame):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    n = len(c)
+    r = r[r.verdict != "no_data"].head(FIG_MAX)  # one panel per star; past ~100 the page is unreadable
+    n = len(r)
     ncol = 6
     nrow = int(np.ceil(n / ncol))
     fig, axes = plt.subplots(nrow, ncol, figsize=(4.2 * ncol, 2.6 * nrow))
@@ -319,6 +323,7 @@ def figure(c: pd.DataFrame, r: pd.DataFrame):
         d = load(row.source_id, row.ra, row.dec)
         if d is not None and len(d):
             d = normalise(d, np.abs(d.mjd.to_numpy() - row.t0_mjd) > 2 * w)
+        if d is not None and len(d):
             ref = None
             for b, cc in (("zr", "tab:red"), ("zg", "tab:green")):
                 db = d[d.filtercode == b]
@@ -327,6 +332,8 @@ def figure(c: pd.DataFrame, r: pd.DataFrame):
                 med = db.mag[np.abs(db.mjd - row.t0_mjd) > 2 * w].median()
                 ref = med if ref is None else ref
                 ax.errorbar(db.mjd, db.mag - med + ref, db.magerr, fmt=".", ms=2, lw=0.3, color=cc, alpha=0.5)
+            if ref is None:
+                continue
             lo, hi = np.percentile(d.mag - d.groupby("filtercode").mag.transform("median") + ref, [0.5, 99.5])
             ax.set_ylim(max(hi + 0.1, lo + 0.4), lo - 0.1)
             ax.set_xlim(min(58150, row.t0_mjd - 2 * w - 50), max(d.mjd.max(), 58200) + 50)

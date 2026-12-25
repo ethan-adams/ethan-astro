@@ -58,6 +58,7 @@ V3_GAP = 2.2           # seconds between Sky Patrol requests (anonymous limit 30
 OSU_GAP = 6.0
 
 _last = {"v3": 0.0, "osu": 0.0}
+_quota = {"hit": False}  # once the daily allowance is spent, treat the rest of the run as offline (cache only)
 
 
 # ---------------------------------------------------------------- fetching (cached)
@@ -67,7 +68,7 @@ def _get(url: str, path: Path, kind: str, offline: bool, params=None) -> tuple[i
     meta = path.with_suffix(path.suffix + ".status")
     if path.exists() and meta.exists():
         return int(meta.read_text().strip()), path.read_bytes()
-    if offline:
+    if offline or _quota["hit"]:
         return -1, None
     import requests
     for attempt in range(4):
@@ -76,6 +77,10 @@ def _get(url: str, path: Path, kind: str, offline: bool, params=None) -> tuple[i
             time.sleep(wait)
         _last[kind] = time.time()
         r = requests.get(url, params=params, headers={**UA, "Accept-Encoding": "gzip"}, timeout=120)
+        if r.status_code == 429 and "daily_quota" in r.text:
+            _quota["hit"] = True
+            print("ASAS-SN daily allowance reached; remaining stars use cached data only", flush=True)
+            return -1, None
         if r.status_code in (429, 503) and attempt < 3:
             time.sleep(min(float(r.headers.get("Retry-After", 30) or 30), 120) * (attempt + 1))
             continue
