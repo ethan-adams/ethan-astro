@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>47 new microlensing events in Gaia DR4</title>
+<meta name="claude:search" content="A visual write-up of a whole-sky search for gravitational microlensing in Gaia DR4 data. It explains how lensing works with an animation, walks through how 2.75 billion stars were narrowed to 47 new events, shows their light curves and sky positions, estimates what the lenses are, and names telescope follow-up targets. Reads like an illustrated draft paper or science explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1120;--band:#121a2e;--ink:#eef1f7;--soft:#aab3c5;--acc:#ff3d8b;--gold:#f5b82e;--sky:#5aa2ff;--plate:#ffffff;--rule:#26304a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.5vw,54px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:18px;margin:1.2em 0 .3em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--sky)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--rule)}
+section:nth-of-type(even){background:var(--band)}
+.lede{font-size:20px;color:var(--soft);max-width:60ch}
+.hero{padding:40px 0 48px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+#demo{width:100%;height:auto;display:block;background:#070b16;border-radius:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0}
+.nums div{border-top:2px solid var(--rule);padding-top:10px}
+.nums b{display:block;font:600 clamp(30px,4vw,44px)/1 Newsreader,Georgia,serif}
+.nums div:nth-child(2) b{color:var(--acc)}
+.nums span{color:var(--soft);font-size:14px}
+.nav{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0;font-size:14px}
+.nav a{color:var(--soft);text-decoration:none}.nav a:hover{color:var(--ink)}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;display:block;background:var(--plate);border-radius:10px;padding:8px}
+figcaption{color:var(--soft);font-size:14px;margin-top:8px;max-width:80ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.funnel{margin:24px 0}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;align-items:center;padding:7px 0}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.row .lab b{display:block;font-size:19px}
+.row .lab span{color:var(--soft);font-size:14px}
+.bar{height:26px;background:var(--sky);border-radius:3px}
+.row.win .bar{background:var(--acc)}
+.types .bar{height:22px}
+.types .row{grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em}
+.types .n{font-weight:700;text-align:end}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 16px;color:var(--soft);margin:20px 0}
+ul{padding-left:1.2em;max-width:70ch}li{margin:.35em 0}
+.id{font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{padding:40px 0;color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap hero-grid">
+<div>
+<h1>47 stars that briefly brightened because something passed in front of them</h1>
+<p class="lede">A search of every star in Gaia's newest data release for gravitational microlensing. The 47 events are new: no survey or catalogue lists them. Most of the lenses are probably small, faint stars, and two are close enough to be imaged directly with a big telescope by 2027.</p>
+<div class="nums">
+<div><b>2.75 billion</b><span>stars searched</span></div>
+<div><b>47</b><span>new, strong lensing events</span></div>
+<div><b>2</b><span>lenses to image directly</span></div>
+</div>
+</div>
+<div>
+<svg id="demo" viewBox="0 0 600 380" role="img" aria-label="Animation: a lens drifts past a background star, the star brightens, and its light curve is drawn below"></svg>
+<p style="color:var(--soft);font-size:14px;margin-top:8px">The lens (pink) drifts past a distant star. Its gravity bends the star's light, so the star looks brighter for a while. Below, the brightness traces out the shape we search for.</p>
+</div>
+</div>
+</header>
+
+<div class="navbar"><nav class="wrap nav">
+<a href="#lensing">What lensing is</a><a href="#search">The search</a><a href="#events">The events</a><a href="#checks">Checks</a><a href="#lenses">What the lenses are</a><a href="#next">Telescope targets</a><a href="#caveats">Caveats</a>
+</nav></div>
+
+<section id="lensing"><div class="wrap">
+<h2>A lens makes a star brighten, then fade back</h2>
+<p>When an object passes almost exactly between us and a more distant star, its gravity bends the star's light toward us. The star looks brighter for a few weeks to a few months, then returns to normal. The star itself never changes, which gives the event a clean signature: one smooth, symmetric bump that looks the same in every colour and never repeats.</p>
+<figure><img src="img/lensing.png" alt="Three panels: lens paths past a star, the brightening curves they produce, and the small position wobble of the star">
+<figcaption>Left: three lenses passing at different distances from the star. Middle: the closer the pass, the bigger the brightening. Right: the star's apparent position also shifts slightly. Gaia measures positions so precisely that it can see this wobble, and its size tells us the lens mass.</figcaption></figure>
+<p>The lens is usually too faint to see, or completely dark. So a lensing event is one of the few ways to find and weigh things that give off no light: faint stars, dead stars, brown dwarfs, black holes.</p>
+</div></section>
+
+<section id="search"><div class="wrap">
+<h2>From 2.75 billion stars to 47</h2>
+<p>Gaia measured each star's brightness about 100 times between 2014 and 2020. Every light curve was searched, then each candidate had to survive a series of filters designed to throw out anything that brightens for another reason.</p>
+<div class="funnel" id="funnel"></div>
+<h3>What each filter does</h3>
+<ul>
+<li><b>Shape fit.</b> The brightening must fit the lensing curve well, with enough measurements on the rise, the peak and the fall.</li>
+<li><b>Neighbours.</b> Nearby stars measured at the same moments must stay flat. If they jump too, it was a glitch in the data, not the sky.</li>
+<li><b>Colour.</b> Lensing brightens every colour equally. Gaia's blue and red measurements, and ZTF's two filters, must rise together.</li>
+<li><b>Other telescopes.</b> ZTF and ASAS-SN watched many of the same stars for years. They must either see the same bump or stay flat, never show other flares.</li>
+<li><b>Catalogues.</b> SIMBAD, the variable star index (VSX), young star lists and infrared colours flag stars known to flare or pulse.</li>
+<li><b>Already known.</b> Events already reported by Gaia, OGLE, KMTNet or ZTF studies are set aside. They are not new, but finding them shows the search works.</li>
+</ul>
+</div></section>
+
+<section id="events"><div class="wrap">
+<h2>The new events lie along the Milky Way, away from the centre</h2>
+<div>
+<div>
+<p>Lensing needs a crowded background, so events cluster along the plane of the Milky Way. The dense region around the Galactic centre is watched every night by the OGLE and KMTNet surveys, and nearly everything we found there was already known (blue squares).</p>
+<p>The new events (pink stars) sit further out along the disk, in the northern sky and in fields those surveys do not cover. That is where Gaia's whole-sky view adds something nobody else has.</p>
+</div>
+<figure><img src="img/sky.png" alt="Sky map in Galactic coordinates with tier A, known, alerted and tier B events"></figure>
+</div>
+<figure><img src="img/gallery.png" alt="Twelve light curves of new tier A events with lensing model curves">
+<figcaption>Twelve of the 47. Black dots are Gaia, green and orange dots are ZTF's two filters, purple is ASAS-SN, and the pink line is the lensing model. Independent telescopes trace the same curve, which is the strongest sign each event is real. Each title gives the Gaia ID, brightness (G, bigger is fainter), the year of the peak and the event length tE.</figcaption></figure>
+<p>All 47 light curves were also inspected by eye. One was demoted because its peak fell at the very start of Gaia's data, where the rise could not be seen. The full list with every check is in <code>gaia/results/ml_shortlist_top.csv</code>.</p>
+</div></section>
+
+<section id="checks"><div class="wrap">
+<h2>Checks that the search finds real events</h2>
+<div class="two">
+<div>
+<ul>
+<li><b>It finds what others found.</b> 571 of the events Gaia's own team published came through the search untouched, plus 51 events found by other surveys (27 OGLE, 13 from Gaia's earlier release, 7 KMTNet, 4 from papers).</li>
+<li><b>The filters agree with SIMBAD.</b> Of the stars SIMBAD flags as variable among our candidates, 66 of 69 had already been removed before SIMBAD was checked.</li>
+<li><b>One impostor caught late.</b> Gaia19ekc looked like a long event with a possibly heavy lens. SIMBAD lists it as a young star, which flare on their own, so it was dropped.</li>
+<li><b>The wobble method works.</b> Before trusting it on new events, it was run on 15 of Gaia's own events with published Einstein angles. It detected all 15, and 12 agree within the error bars. Ours came out about 25% high on average, so new measurements are scaled down to match.</li>
+</ul>
+</div>
+<figure style="margin:0"><img src="img/check.png" alt="Scatter plot of our Einstein angle measurements against Gaia's for 15 events, close to the one to one line">
+<figcaption>Each dot is a known event. Dots near the dashed line agree. The one high outlier has a large error bar.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="lenses"><div class="wrap">
+<h2>Most lenses are small, faint stars</h2>
+<p>The lens itself is rarely visible, so its identity is worked out from three clues:</p>
+<ul>
+<li><b>Event length.</b> Heavier lenses make longer events. Known for every event, but blurred by light from unrelated stars blended into the image.</li>
+<li><b>The wobble</b> (Einstein angle). Pins down the mass much more tightly. Measured for 8 of the events.</li>
+<li><b>Earth's orbit</b> (microlens parallax). Earth's motion around the Sun slightly warps a long event, which reveals how close the lens is. Measured for 4 events, each tested by planting fake signals into the star's real data.</li>
+</ul>
+<p>These go into a model of the Milky Way that knows how many stars, white dwarfs, neutron stars and black holes are out there, where they are and how fast they move. For each event it gives the odds of each kind of lens. Added up over the 62 events with full data:</p>
+<div class="funnel types" id="types"></div>
+<figure><img src="img/types.png" alt="Left: lens mass against event length for each event. Right: stacked probability bars of lens type for each event">
+<figcaption>Left: estimated mass of each lens against its event length. Rings mark events with a measured wobble, squares a measured parallax. Right: the odds for each event, most star-like at the top. The median lens is about a third of the Sun's mass, a red dwarf.</figcaption></figure>
+<p><b>No convincing black hole.</b> The longest events looked promising at first, but the wobble measurements rule out a heavy nearby lens: a black hole that close would have shifted the star far more than we see. The best remaining black hole odds for any single event are 6%.</p>
+</div></section>
+
+<section id="next"><div class="wrap">
+<h2>Two lenses can be imaged directly by 2027</h2>
+<p>The lens and the star it passed are slowly drifting apart. Once they are far enough apart, a telescope with adaptive optics (Keck, VLT) or a space telescope (Hubble, JWST) can separate them. If a faint star appears at the predicted spot, the lens is a star and we learn its mass and distance exactly. If nothing appears, the lens is dark: a white dwarf, neutron star or something stranger.</p>
+<div class="two">
+<figure style="margin:0"><img src="img/targets.png" alt="Predicted lens to star separation against year for three targets, crossing the 60 milliarcsecond resolution line around 2021 to 2023">
+<figcaption>Predicted separation over time, with the uncertainty as a shaded band. All pass the resolution limit of today's best telescopes. The pink one is very uncertain because most of its light comes from an unrelated blended star.</figcaption></figure>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Gaia ID</th><th>Brightness</th><th>Separation in 2027</th><th>Best guess</th></tr></thead>
+<tbody>
+<tr><td class="id">5860226830983258112</td><td>G 15.6</td><td>about 180 mas</td><td>0.14 Sun masses at 1.2 kpc; a low-mass red dwarf or brown dwarf</td></tr>
+<tr><td class="id">3080710501610459776</td><td>G 14.7</td><td>about 165 mas</td><td>0.6 Sun masses at 0.5 kpc; a star or white dwarf (28%)</td></tr>
+</tbody></table>
+</div>
+</div>
+<p style="margin-top:20px">Both are bright enough for a short observation. A mas (milliarcsecond) is a thousandth of an arcsecond, about the width of a coin seen from 4,000 km.</p>
+</div></section>
+
+<section id="caveats"><div class="wrap">
+<h2>What could still be wrong</h2>
+<ul>
+<li><b>Blended light.</b> In crowded fields, unrelated stars add light to the image. That makes event lengths and wobble sizes uncertain, sometimes by a factor of two. The lens odds account for this, but individual masses are rough.</li>
+<li><b>The 25% scale factor.</b> Our wobble measurements are corrected using 15 known events. A larger test set would tighten that.</li>
+<li><b>Missing checks.</b> 270 candidates still have no ASAS-SN data because its daily download limit was reached. This affects the weaker tier B list, not the 47.</li>
+<li><b>Two hot source stars</b> (2018100511317581568, 5877083856037711232) have temperatures that disagree between Gaia catalogues, so their source distances are less certain.</li>
+<li><b>Model, not measurement.</b> The lens types come from a standard Milky Way model. They are odds for each event, and only the direct images above would settle any one of them.</li>
+</ul>
+<div class="note">This is a draft. A paper version would add a formal completeness estimate (how many real events the filters lose), tighten the wobble calibration, and propose the two imaging observations.</div>
+</div></section>
+
+<footer><div class="wrap">Data: Gaia DR4 (ESA), ZTF (Caltech/IPAC), ASAS-SN, OGLE, KMTNet, SIMBAD (CDS, IDIA mirror). Code and results: github.com/ethan-adams/ethan-astro, folder <code>gaia/</code>. Draft of 25 December 2026.</div></footer>
+
+<script>
+{
+const funnel=[
+ ["2,746,049,987","stars in Gaia DR4",2746049987],
+ ["1,645,893,855","with enough measurements",1645893855],
+ ["4,339,718","show a brightening",4339718],
+ ["4,938","fit the lensing shape well",4938],
+ ["1,280","survive neighbours and colour checks",1280],
+ ["686","pass every impostor check, not already known",686],
+ ["47","new, strong, nobody has them",47]];
+const lmax=Math.log10(funnel[0][2]);
+document.getElementById('funnel').innerHTML=funnel.map((f,i)=>`<div class="row${i==funnel.length-1?' win':''}"><div class="lab"><b>${f[0]}</b><span>${f[1]}</span></div><div class="bar" style="width:${Math.max(2,100*Math.log10(f[2])/lmax).toFixed(1)}%"></div></div>`).join('')+
+ '<p style="color:var(--soft);font-size:14px;margin-top:6px">Bar length on a log scale: each step down is a factor of ten fewer stars. 639 weaker tier B events and 15 events Gaia alerted on but nobody followed up are kept for later.</p>';
+const types=[["Ordinary stars",45.5,"var(--sky)"],["White dwarfs",10.1,"var(--gold)"],["Brown dwarfs",5.2,"#9ecae9"],["Neutron stars",0.8,"#ff7b7b"],["Black holes",0.4,"#ffffff"]];
+document.getElementById('types').innerHTML=types.map(t=>`<div class="row"><div class="lab"><b style="font-size:16px">${t[0]}</b></div><div class="bar" style="width:${Math.max(1,100*t[1]/45.5).toFixed(1)}%;background:${t[2]}"></div><div class="n">${t[1]}</div></div>`).join('')+
+ '<p style="color:var(--soft);font-size:14px;margin-top:6px">Expected number of each kind among the 62 events.</p>';
+
+const svg=document.getElementById('demo'),NS='http://www.w3.org/2000/svg';
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+for(let i=0;i<70;i++)el('circle',{cx:rnd()*600,cy:rnd()*210,r:rnd()*1.2+.3,fill:'#8ea0c8',opacity:(rnd()*.6+.2).toFixed(2)});
+const cx=300,cy=105,RE=46,u0=.28;
+el('circle',{cx,cy,r:RE,fill:'none',stroke:'#3a4766','stroke-dasharray':'4 5'});
+const glow=el('circle',{cx,cy,r:10,fill:'#f5b82e',opacity:.25});
+const star=el('circle',{cx,cy,r:5,fill:'#ffe08a'});
+const lens=el('circle',{cx:0,cy:cy+u0*RE,r:5,fill:'#ff3d8b'});
+el('line',{x1:40,y1:350,x2:560,y2:350,stroke:'#3a4766'});
+el('text',{x:40,y:372,fill:'#aab3c5','font-size':12,'font-family':'Public Sans,sans-serif'}).textContent='time';
+el('text',{x:40,y:236,fill:'#aab3c5','font-size':12,'font-family':'Public Sans,sans-serif'}).textContent='brightness';
+const path=el('path',{d:'',fill:'none',stroke:'#ff3d8b','stroke-width':2.5});
+const A=u=>(u*u+2)/(u*Math.sqrt(u*u+4));
+const amax=A(u0),T=7000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(p){
+ const x=-2.6+5.2*p,u=Math.hypot(x,u0),a=A(u);
+ lens.setAttribute('cx',cx+x*RE);
+ const k=(a-1)/(amax-1);star.setAttribute('r',(5+6*k).toFixed(2));glow.setAttribute('r',(10+26*k).toFixed(2));glow.setAttribute('opacity',(.25+.35*k).toFixed(2));
+ let d='';const n=Math.round(p*160);
+ for(let i=0;i<=n;i++){const q=i/160,xx=-2.6+5.2*q,aa=A(Math.hypot(xx,u0));d+=(i?'L':'M')+(40+520*q).toFixed(1)+' '+(350-100*(aa-1)/(amax-1)).toFixed(1)}
+ path.setAttribute('d',d);
+}
+if(still)frame(1);else{let t0=null;const loop=t=>{t0??=t;const p=((t-t0)%(T+1200))/T;frame(Math.min(p,1));requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
