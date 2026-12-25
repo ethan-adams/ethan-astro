@@ -37,5 +37,5 @@ for k, lab, c in KINDS:
     b.barh(np.arange(len(o)), o[k], left=left, color=c, label=lab, height=0.85); left += o[k].to_numpy()
 b.set_yticks(np.arange(len(o))); b.set_yticklabels([str(s) for s in o.source_id], fontsize=5.5); b.invert_yaxis()
 b.set_xlim(0, 1); b.set_xlabel("probability"); b.set_title("What each lens probably is", fontsize=11)
-b.legend(fontsize=8, ncol=5, loc="lower center", bbox_to_anchor=(0.5, -0.12))
+b.legend(fontsize=8, ncol=5, loc="lower center", bbox_to_anchor=(0.5, -0.16))
 fig.tight_layout(); fig.savefig(sys.argv[1], dpi=110)
